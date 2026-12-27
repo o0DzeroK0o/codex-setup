@@ -50,6 +50,12 @@
       },
       "chrome@openai-bundled": {
         "enabled": true
+      },
+      "ecc@ecc": {
+        "enabled": true
+      },
+      "rea@rea": {
+        "enabled": true
       }
     }
   },
