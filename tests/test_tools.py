@@ -1,5 +1,6 @@
 """Offline checks of adapters. No package manager or MCP server is launched."""
 import json
+import os
 from pathlib import Path
 import tempfile
 import tomllib
