@@ -218,5 +218,4 @@ def setup(home, info, safe_path, merge_config, commit):
     if issues:
         print('\nFiles restored. Retry Setup.cmd after resolving:', ', '.join(issues))
         return 2
-    print('\nSETUP OK. Restart Codex and sign in. Review plugin permissions in Codex.')
     return 0

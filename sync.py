@@ -48,6 +48,14 @@ class Blocked(Exception):
     """Only fixed, non-sensitive messages from this exception are logged."""
 
 
+class AuthenticationRequired(Blocked):
+    """Only interactive setup may retry a missing or rejected credential."""
+
+    def __init__(self, *, rejected=False):
+        super().__init__('GitHub HTTP 401' if rejected else 'GitHub authentication required')
+        self.rejected = rejected
+
+
 def full_path(path):
     # Win32 can return ERROR_PATH_NOT_FOUND for an existing long path.
     raw = str(path.absolute())
@@ -405,10 +413,11 @@ def login():
     result = subprocess.run([git, 'credential-manager', 'get'], input=query,
                             capture_output=True, text=True, timeout=40,
                             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0),
-                            env=dict(os.environ, GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never'))
+                            env=dict(os.environ, GIT_TERMINAL_PROMPT='0', GCM_INTERACTIVE='never',
+                                     GCM_TRACE_SECRETS='0'))
     fields = dict(line.split('=', 1) for line in result.stdout.splitlines() if '=' in line)
     if result.returncode or not fields.get('password'):
-        raise Blocked('GitHub authentication required')
+        raise AuthenticationRequired()
     return fields['password']
 
 
@@ -428,6 +437,8 @@ class GitHub:
                 'User-Agent': 'CodexProfileSync/1', 'Authorization': 'Bearer ' + self.token,
                 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'})
             response = client.getresponse()
+            if response.status == 401:
+                raise AuthenticationRequired(rejected=True)
             if response.status not in (200, 201):
                 raise Blocked('GitHub HTTP ' + str(response.status))
             return json.loads(response.read())

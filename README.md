@@ -1,6 +1,8 @@
 # Khôi phục Codex trên Windows
 
-Sau khi cài lại Windows x64, đăng nhập GitHub, [tải bản ZIP mới nhất](https://github.com/o0DzeroK0o/codex-setup/archive/refs/heads/main.zip), giải nén vào thư mục ngắn và nhấp đúp **`Setup.cmd`**. Chạy bằng tài khoản Windows sẽ dùng Codex, đóng Codex trong lúc cài.
+Sau khi cài lại Windows x64, [tải bản ZIP mới nhất](https://github.com/o0DzeroK0o/codex-setup/archive/refs/heads/main.zip), giải nén vào thư mục ngắn và nhấp đúp **`Setup.cmd`**. GitHub có thể yêu cầu đăng nhập để tải repo riêng tư. Nếu đã có ZIP, bạn có thể chạy ngay sau khi giải nén. Dùng tài khoản Windows sẽ chạy Codex và đóng Codex trong lúc cài.
+
+Ở bước cuối, nếu Git Credential Manager chưa có phiên hợp lệ, bộ cài tự mở trình duyệt. **Đăng nhập bằng `o0DzeroK0o` và cấp quyền cho Git Credential Manager** nếu GitHub yêu cầu. Giữ cửa sổ cài đặt mở. Sau khi xác minh tài khoản và quyền ghi, bộ cài tự thiết lập đồng bộ thêm, sửa và xóa. Bạn không cần chạy thêm lệnh.
 
 Cần Internet, Microsoft Store và [App Installer có WinGet](https://learn.microsoft.com/windows/package-manager/winget/). Hãy để cửa sổ mở đến khi có kết quả. WinGet được gọi với tùy chọn chấp nhận điều khoản gói và nguồn. Windows có thể yêu cầu xác nhận cài ứng dụng. Bộ cài tải cả trình duyệt, PyTorch và mô hình Laya khoảng 678 MB, nên hãy để trống vài GB.
 
@@ -28,7 +30,11 @@ Khi bạn xóa một skill, agent hoặc script đã sao lưu, tác vụ chờ *
 
 Một số script dùng từ `token` trong mã phân tích cú pháp. Khi cài, chương trình lưu dấu băm của các dòng dễ bị nhận nhầm trong `known-lines.json` trên máy. Những dòng này chỉ được giữ nguyên trong cùng tệp khi khớp cả với bản đã lưu trên GitHub. Thêm dòng đáng ngờ, sửa nội dung dòng đó hoặc chép sang tệp khác sẽ chặn lô và ghi `error` vào `status.json`.
 
-Sau khi cài Windows mới, bước cuối của `Setup.cmd` chỉ đăng ký tác vụ khi Git Credential Manager có tài khoản `o0DzeroK0o` và kiểm tra được quyền ghi repo riêng tư. Nếu báo `Auto-sync pending`, đăng nhập GitHub trong Git Credential Manager rồi chạy `python -I -B enable_sync.py --enable` một lần tại thư mục giải nén. Các chế độ thử, kiểm tra và chỉ chép tệp không tạo lịch. Tác vụ đã tạm dừng được giữ nguyên khi chạy lại bộ cài.
+### Đăng nhập GitHub khi cài đặt
+
+- Nếu phiên đăng nhập trong Git Credential Manager còn hợp lệ, bộ cài bỏ qua trình duyệt. Khi thiếu phiên hoặc GitHub trả mã 401, bộ cài yêu cầu đăng nhập một lần và chờ tối đa 10 phút. Đăng nhập trên trang GitHub để tải ZIP và cấp quyền cho Git Credential Manager là hai bước riêng.
+- Nếu bạn hủy, hết thời gian, chọn sai tài khoản hoặc thiếu quyền ghi vào đúng repo riêng tư, bộ cài báo `Auto-sync setup incomplete` và dừng trước khi đăng ký tác vụ. Các tệp đã khôi phục vẫn còn. Kiểm tra thông báo, chọn đúng tài khoản trong trình duyệt rồi mở lại `Setup.cmd` để thử lại.
+- Các chế độ `--files-only`, `--target`, `--check` và `--dry-run` đều bỏ qua đăng nhập và đăng ký lịch. Tác vụ nền không mở trình duyệt. Nếu bạn đã chủ động tạm dừng tác vụ, chạy lại bộ cài vẫn giữ trạng thái đó.
 
 ### Kiểm tra và điều khiển bằng PowerShell
 
@@ -85,4 +91,4 @@ Khi một tệp cũ cần thay đổi, bộ cài giữ bản cũ trong `%USERPRO
 
 ## Kiểm tra bộ cài
 
-Từ thư mục repo có Python 3.12 và Node.js, chạy `python -B -X utf8 -m unittest discover -s tests -v`. Các ca thử dùng thư mục tạm và GitHub giả lập, có cả lỗi tải mạng và gián đoạn sau khi ghi. Xem tổng kết unittest ở cuối.
+Từ thư mục repo có Python 3.12 và Node.js, chạy `python -B -X utf8 -m unittest discover -s tests -v`. Các ca thử dùng thư mục tạm và GitHub giả lập. Bộ kiểm tra bao gồm đăng nhập, hủy cấp quyền, sai tài khoản, lỗi mạng và gián đoạn sau khi ghi. Xem tổng kết unittest ở cuối.

@@ -2,6 +2,7 @@
 import argparse
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 
@@ -69,13 +70,41 @@ def install_task(current):
     print('Task:', NAME)
 
 
+def browser_login(*, rejected):
+    git = shutil.which('git.exe')
+    if not git:
+        raise sync.Blocked('Git missing')
+    cmd = [git, 'credential-manager', 'github', 'login', '--browser', '--username', sync.OWNER]
+    if rejected:
+        cmd.append('--force')
+    print(f'Opening GitHub in your browser. Sign in as {sync.OWNER} and authorize '
+          'Git Credential Manager. Keep this window open.', flush=True)
+    # Only this child may prompt. Never echo OAuth output to the installer.
+    env = dict(os.environ, GCM_INTERACTIVE='true', GIT_TERMINAL_PROMPT='1',
+               GCM_GUI_PROMPT='1', GCM_TRACE_SECRETS='0')
+    try:
+        result = subprocess.run(cmd, env=env, timeout=600, stdin=subprocess.DEVNULL,
+                                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        raise sync.Blocked('GitHub sign-in timed out') from None
+    if result.returncode:
+        raise sync.Blocked('GitHub sign-in canceled or failed. Check Git Credential Manager and your browser.')
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--enable', action='store_true', required=True)
-    cli.parse_args()
+    cli.add_argument('--browser-login', action='store_true', help='Allow one browser sign-in during setup')
+    args = cli.parse_args()
     try:
-        remote = sync.GitHub()
-        _, current = remote.latest()
+        try:
+            _, current = sync.GitHub().latest()
+        except sync.AuthenticationRequired as exc:
+            if not args.browser_login:
+                raise
+            browser_login(rejected=exc.rejected)
+            # A successful OAuth exit alone does not prove access to this private repo.
+            _, current = sync.GitHub().latest()
         if not current.get('files') or not current.get('preferences'):
             raise sync.Blocked('invalid remote manifest')
         install_task(current)

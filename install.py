@@ -216,12 +216,13 @@ def main():
             if code in (0, online.GUIDE_REVIEW):
                 print('Checking GitHub owner before enabling automatic backup...', flush=True)
                 result = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8',
-                                         ROOT / 'enable_sync.py', '--enable'])
+                                         ROOT / 'enable_sync.py', '--enable', '--browser-login'])
                 if result.returncode:
-                    print('Auto-sync pending. Check GitHub sign-in and run enable_sync.py --enable.')
+                    print('Auto-sync setup incomplete. Resolve the issue above and reopen Setup.cmd to retry.')
                     return 2
                 if code == online.GUIDE_REVIEW:
                     return 2
+                print('\nSETUP OK. Restart Codex and sign in. Review plugin permissions in Codex.')
             return code
         return 0
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
