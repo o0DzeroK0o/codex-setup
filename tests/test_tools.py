@@ -13,6 +13,39 @@ import online
 
 
 class Tools(TestCase):
+    def test_guide_findings_are_reported_separately_from_install_errors(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ):
+            home = Path(tmp)
+            (home / '.codex').mkdir()
+            files = {'codex/skills/lauren-verify/' + k: 'demo' for k in (
+                'SKILL.md', 'scripts/check_install.py', 'scripts/check_guides.py', 'scripts/check_routes.py')}
+            def check(*args, **kwargs):
+                if str(args[-1]).endswith('check_install.py'):
+                    raise online.subprocess.CalledProcessError(1, 'check_install.py')
+            with (mock.patch('online.refresh_path'), mock.patch('online.ensure'),
+                  mock.patch('online.desktop'), mock.patch('online.cli'), mock.patch('online.run', side_effect=check),
+                  mock.patch('online.deskdive', return_value=None), mock.patch('online.browser', return_value=None)):
+                code = online.setup(home, {'marketplaces': {}, 'cli': 'test', 'files': files},
+                                    install.safe_path, install.merge_config, install.commit)
+            self.assertEqual(code, 3)
+
+    def test_deleted_skill_dependencies_are_skipped(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ):
+            home = Path(tmp)
+            (home / '.codex').mkdir()
+            (home / '.codex/config.toml').write_bytes(b'')
+            files = dict.fromkeys(['codex/skills/local-decisions/SKILL.md',
+                                   'codex/skills/local-decisions/assets/requirements.txt'])
+            with (mock.patch('online.refresh_path'), mock.patch('online.ensure'),
+                  mock.patch('online.desktop'), mock.patch('online.cli'), mock.patch('online.run') as run,
+                  mock.patch('online.deskdive', return_value=None), mock.patch('online.browser', return_value=None),
+                  mock.patch('online.runtime') as runtime):
+                code = online.setup(home, {'marketplaces': {}, 'cli': 'test', 'files': files},
+                                    install.safe_path, install.merge_config, install.commit)
+            self.assertEqual(code, 0)
+            runtime.assert_not_called()
+            self.assertNotIn('check_install.py', str(run.call_args_list))
+
     def test_network_failure_reported_and_other_steps_continue(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(os.environ):
             home = Path(tmp)
@@ -26,7 +59,10 @@ class Tools(TestCase):
                   mock.patch('online.deskdive', return_value=params),
                   mock.patch('online.browser', side_effect=OSError('offline')),
                   mock.patch('online.runtime') as runtime):
-                status = online.setup(home, {'marketplaces': {}, 'cli': 'test'},
+                files = {f'codex/skills/{name}/{path}': 'demo'
+                         for name in ('web-api-check', 'local-decisions')
+                         for path in ('SKILL.md', 'assets/requirements.txt', 'scripts/model_files.py')}
+                status = online.setup(home, {'marketplaces': {}, 'cli': 'test', 'files': files},
                                       install.safe_path, install.merge_config, install.commit)
             self.assertEqual(status, 2)
             self.assertEqual(runtime.call_count, 2)

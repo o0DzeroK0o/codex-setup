@@ -50,11 +50,17 @@ def install_task(current):
     subprocess.run(cmd, env=dict(env, PROFILE_SYNC_CHECK='yes'), check=True, timeout=60)
     folder.mkdir(exist_ok=True)
     baseline = folder / 'baseline.json'
+    info = snapshot()
     if not baseline.exists():
-        atomic(baseline, (ROOT / 'snapshot.json').read_bytes())
+        if next(sync.absent(Path.home(), info['files']), None) is not None:
+            raise sync.Blocked('restore the profile before enabling deletion sync')
+        atomic(baseline, sync.encoded(info))
     # Only retain digests of pre-existing matches verified against the private copy.
-    verified = {k: v for k, v in snapshot()['files'].items() if current['files'].get(k) == v}
-    atomic(folder / 'known-lines.json', sync.encoded(sync.known_lines(PROFILE, verified)))
+    verified = {k: v for k, v in info['files'].items() if current['files'].get(k) == v}
+    blob_ids = {}
+    lines = sync.known_lines(PROFILE, verified, blob_ids)
+    sync.remember_blobs(folder, blob_ids)
+    atomic(folder / 'known-lines.json', sync.encoded(lines))
     source = (ROOT / 'sync.py').read_bytes()
     installed = folder / 'sync.py'
     if not installed.exists() or installed.read_bytes() != source:

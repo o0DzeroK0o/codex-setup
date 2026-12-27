@@ -65,9 +65,187 @@ class SyncTests(unittest.TestCase):
         self.skill.write_bytes(self.skill.read_bytes() + 'Xin chào'.encode())
         self.assertEqual(self.tick()['status'], 'published')
         self.skill.unlink()
-        self.assertEqual(self.tick()['status'], 'unchanged')
+        self.assertEqual(self.tick(dry=True)['deleted'], 1)
+        self.assertFalse((self.state / 'missing.json').exists())
+        self.assertEqual(self.tick()['status'], 'confirming')
         self.assertEqual(len(self.server.payloads), 2)
         self.assertIn('codex/skills/vi/SKILL.md', self.server.info['files'])
+        self.assertEqual(self.tick()['status'], 'published')
+        self.assertEqual(self.server.payloads[-1], {'codex/skills/vi/SKILL.md': None})
+        self.assertNotIn('codex/skills/vi/SKILL.md', self.server.info['files'])
+        self.assertEqual(self.tick()['status'], 'unchanged')
+        self.assertEqual(len(self.server.payloads), 3)
+
+    def test_skill_folder_agent_script_and_rename(self):
+        names = ['codex/skills/vi/notes.md', 'codex/skills/vi/scripts/go.py',
+                 'agents/skills/other/SKILL.md', 'codex/agents/a.toml',
+                 'codex/scripts/test.ps1', 'agents/scripts/start.cmd', 'codex/test.py',
+                 'codex/hooks/run.js', 'codex/project-workflow/workflow.py']
+        keep = ['codex/AGENTS.md', 'codex/prompts/a.md', 'codex/rules/default.rules',
+                'codex/hooks/settings.json', 'codex/project-workflow/setup.md']
+        for key in names + keep:
+            path = self.home / ('.' + key)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b'name="test"\n')
+        self.tick()
+        for key in names + keep:
+            if not key.startswith('codex/skills/vi/'):
+                (self.home / ('.' + key)).unlink()
+        self.src.rename(self.src.with_name('renamed'))
+        self.assertEqual(self.tick()['status'], 'confirming')
+        report = self.tick()
+        self.assertEqual(report['deleted'], len(names) + 1)
+        self.assertEqual(report['status'], 'published')
+        self.assertEqual(set(self.server.info['files']), set(keep) | {
+            'codex/skills/renamed/SKILL.md', 'codex/skills/renamed/scripts/go.py',
+            'codex/skills/renamed/notes.md'})
+        self.assertEqual(self.tick()['status'], 'unchanged')
+
+    def test_temporary_absence_and_missing_root(self):
+        self.tick()
+        original = self.skill.read_bytes()
+        self.skill.unlink()
+        self.assertEqual(self.tick()['status'], 'confirming')
+        self.skill.write_bytes(original)
+        self.assertEqual(self.tick()['status'], 'unchanged')
+        self.assertFalse((self.state / 'missing.json').exists())
+        self.src.parent.rename(self.codex / 'unavailable')
+        for _ in range(2):
+            with self.assertRaisesRegex(sync.Blocked, 'root'):
+                self.tick()
+        self.assertEqual(len(self.server.payloads), 1)
+
+    def test_delete_conflict_and_recovery(self):
+        self.tick()
+        key = 'codex/skills/vi/SKILL.md'
+        old = self.server.info['files'][key]
+        self.skill.unlink()
+        self.assertEqual(self.tick()['status'], 'confirming')
+        self.server.info['files'][key] = 'edited-remotely'
+        with self.assertRaisesRegex(sync.Blocked, 'conflict'):
+            self.tick()
+        self.assertEqual(len(self.server.payloads), 1)
+        self.server.info['files'][key] = old
+        self.server.lost = True
+        with self.assertRaises(TimeoutError):
+            self.tick()
+        self.assertEqual(self.tick()['status'], 'recovered')
+        self.assertEqual(self.tick()['status'], 'unchanged')
+        self.assertNotIn(key, self.server.info['files'])
+        self.assertEqual(len(self.server.payloads), 2)
+        self.assertFalse((self.state / 'pending.json').exists())
+        self.assertFalse((self.state / 'missing.json').exists())
+
+    def test_no_delete_if_link_or_restored_during_commit(self):
+        self.tick()
+        old = self.skill.read_bytes()
+        with mock.patch.object(sync, 'linked', side_effect=lambda path: path == sync.full_path(self.src)):
+            with self.assertRaisesRegex(sync.Blocked, 'linked'):
+                self.tick()
+        self.skill.unlink()
+        self.assertEqual(self.tick()['status'], 'confirming')
+        with mock.patch.object(self.server, 'prepare', side_effect=lambda *args: self.skill.write_bytes(old)):
+            with self.assertRaisesRegex(sync.Blocked, 'changing'):
+                self.tick()
+        self.assertEqual(len(self.server.payloads), 1)
+        self.assertEqual(self.tick()['status'], 'unchanged')
+
+    def test_delete_api_entry_and_old_blob_mismatch(self):
+        client = object.__new__(sync.GitHub)
+        client.tree = '1' * 40
+        key = 'codex/agents/a.toml'
+        client.snapshot = {'files': {key: sync.sha256(b'old').hexdigest()}}
+        payload = {key: None}
+        entries = client.entries(payload, {'files': {}})
+        self.assertEqual(entries[0], dict(path='profile/' + key, mode='100644', type='blob', sha=None))
+        self.assertEqual(json.loads(entries[1]['content']), {'files': {}})
+        entry = dict(path='profile/' + key, mode='100644', sha='blob')
+        with mock.patch.object(client, 'request', side_effect=[{'tree': [entry]}, {'content': 'bmV3'}]):
+            with self.assertRaisesRegex(sync.Blocked, 'differs'):
+                client.verify_files(payload)
+        for key in ('codex/AGENTS.md', 'codex/skills/../AGENTS.md', 'codex/tools/puppeteer/package.json'):
+            with self.assertRaises(sync.Blocked):
+                client.entries({key: None}, {'files': {}})
+
+    def test_large_skill_removal_checks_entire_tree_before_commit(self):
+        client = object.__new__(sync.GitHub)
+        client.tree = 'parent-tree'
+        keys = [f'codex/skills/large/{i}.md' for i in range(596)]
+        digest = sync.sha256(b'example').hexdigest()
+        blob = sync.blob_id(b'example')
+        client.snapshot = {'files': dict.fromkeys(keys, digest)}
+        info = {'files': {}}
+        payload = dict.fromkeys(keys)
+        protected = dict(path='README.md', mode='100644', sha='keep')
+        snapshot = dict(path='snapshot.json', mode='100644', sha=sync.blob_id(sync.encoded(info)))
+        before = [dict(path='profile/' + k, mode='100644', sha=blob) for k in keys] + [protected]
+        sync.remember_blobs(self.state, {digest: blob})
+        with mock.patch.object(sync, 'ROOT', self.state), mock.patch.object(client, 'check_owner'):
+            with mock.patch.object(client, 'request', side_effect=[
+                    {'tree': before}, {'sha': 'candidate'}, {'tree': [snapshot]}]) as api:
+                with self.assertRaisesRegex(sync.Blocked, 'unexpected deletion tree'):
+                    client.prepare('parent', payload, info)
+                self.assertEqual(api.call_count, 3)
+            with mock.patch.object(client, 'request', side_effect=[
+                    {'tree': before}, {'sha': 'candidate'}, {'tree': [snapshot, protected]},
+                    {'sha': 'commit'}]) as api:
+                self.assertEqual(client.prepare('parent', payload, info), 'commit')
+                tree = api.call_args_list[1].args[2]
+                self.assertEqual(tree['base_tree'], 'parent-tree')
+                self.assertEqual([e['path'] for e in tree['tree'] if e.get('sha', '') is None],
+                                 ['profile/' + k for k in keys])
+                self.assertEqual(api.call_count, 4)
+            before[0]['sha'] = 'modified'
+            with mock.patch.object(client, 'request', return_value={'tree': before}):
+                with self.assertRaisesRegex(sync.Blocked, 'differs'):
+                    client.prepare('parent', payload, info)
+
+    def test_unreadable_profile_invalidates_confirmation(self):
+        self.tick()
+        self.skill.unlink()
+        self.assertEqual(self.tick()['status'], 'confirming')
+        with mock.patch.object(sync, 'sources', side_effect=PermissionError('offline')):
+            with self.assertRaises(PermissionError):
+                self.tick()
+        self.assertEqual(self.tick()['status'], 'confirming')
+        self.assertEqual(len(self.server.payloads), 1)
+
+    def test_long_windows_path_is_not_a_deletion(self):
+        key = 'codex/skills/vi/' + 'nested/' * 30 + 'example.py'
+        plain = self.home / ('.' + key)
+        while len(str(plain)) < 270:
+            key = key.replace('vi/', 'vi/nested/')
+            plain = self.home / ('.' + key)
+        path = Path('\\\\?\\' + str(plain)) if os.name == 'nt' and not str(plain).startswith('\\\\?\\') else plain
+        path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            path.write_bytes(b'print(1)')
+            self.assertEqual(list(sync.absent(self.home, [key])), [])
+            self.assertEqual(self.tick()['status'], 'published')
+            self.assertIn(key, self.server.info['files'])
+            self.assertEqual(self.tick()['status'], 'unchanged')
+        finally:
+            path.unlink(missing_ok=True)
+            folder = path.parent
+            while folder.name == 'nested':
+                folder.rmdir()
+                folder = folder.parent
+        self.assertEqual(self.tick()['status'], 'confirming')
+        self.assertEqual(self.tick()['deleted'], 1)
+
+    def test_first_enable_does_not_seed_deletions_from_an_empty_profile(self):
+        import enable_sync
+        current = {'files': {'codex/skills/vi/uninstalled.py': 'digest'}, 'preferences': {'model': 'x'}}
+        with (mock.patch.dict(os.environ, LOCALAPPDATA=str(self.state)),
+              mock.patch.object(enable_sync, 'snapshot', return_value=current),
+              mock.patch.object(Path, 'home', return_value=self.home),
+              mock.patch.object(enable_sync.subprocess, 'run') as register):
+            with self.assertRaisesRegex(sync.Blocked, 'restore the profile'):
+                enable_sync.install_task(current)
+            self.assertEqual(register.call_count, 1)
+            self.assertEqual(register.call_args.kwargs['env']['PROFILE_SYNC_CHECK'], 'yes')
+            self.assertFalse((self.state / 'CodexProfileSync/baseline.json').exists())
+
 
     def test_new_roots_and_config(self):
         for name in ['.codex/scripts/test.ps1', '.codex/agents/a.toml', '.codex/AGENTS.md',

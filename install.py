@@ -62,7 +62,7 @@ def snapshot():
             raise ValueError('unsafe file ' + key)
         safe_path(PROFILE, key, checked)
         seen.add(key.casefold())
-    if 'codex/AGENTS.md' not in files or EXAMPLE not in files:
+    if 'codex/AGENTS.md' not in files:
         raise ValueError('Incomplete snapshot')
     return info
 
@@ -213,12 +213,14 @@ def main():
             sys.path.insert(0, str(ROOT))
             import online
             code = online.setup(home, info, safe_path, merge_config, commit)
-            if code == 0:
+            if code in (0, online.GUIDE_REVIEW):
                 print('Checking GitHub owner before enabling automatic backup...', flush=True)
                 result = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8',
                                          ROOT / 'enable_sync.py', '--enable'])
                 if result.returncode:
                     print('Auto-sync pending. Check GitHub sign-in and run enable_sync.py --enable.')
+                    return 2
+                if code == online.GUIDE_REVIEW:
                     return 2
             return code
         return 0

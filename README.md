@@ -15,7 +15,16 @@ Windows Task Scheduler chạy **Codex-ProfileSync-o0DzeroK0o** mỗi 2 phút tro
 1. Chương trình đọc các tệp văn bản mới và đã sửa trong `~/.codex/skills`, `~/.agents/skills`, `~/.codex/agents`, `project-workflow`, `scripts`, `rules`, `prompts`, `hooks` của Codex và `~/.agents/scripts`. Có cả `~/.codex/AGENTS.md`, script phổ biến ngay dưới `~/.codex` và hai tệp khai báo gói Puppeteer. Các phần mở rộng được chọn trong `sync.py`.
 2. Từ `config.toml`, chương trình chỉ trích xuất lựa chọn model, mức suy luận, ngữ cảnh, tính năng bật/tắt, một số tùy chọn ứng dụng, Windows và trạng thái plugin tích hợp, ECC, REA. Không sao chép nguyên tệp, biến môi trường MCP, URL máy chủ, danh sách dự án hay quyền đã duyệt. Phiên bản phần mềm trong bộ cài vẫn được ghim riêng.
 3. Chương trình kiểm tra hai lần cách nhau 4 giây khi có thay đổi, dùng Git Credential Manager để xác minh tài khoản chủ sở hữu và đúng repo riêng tư. Chỉ ghi các tệp thuộc `profile/` và `snapshot.json` vào cùng một commit trên `main` qua API GitHub, sau đó đọc lại kết quả. Phiên bản đã tải về máy là bản tĩnh. Lấy bản mới nhất trên GitHub khi cần khôi phục.
-4. Tệp bị xóa hoặc đổi tên trên máy vẫn còn bản cũ trên GitHub. Thư mục ẩn, tệp liên kết, bộ nhớ đệm, thông tin đăng nhập và phần mở rộng ngoài danh sách không được chọn. Chương trình dừng lô có dấu hiệu lộ bí mật, xung đột, tệp vượt 12 MiB hoặc tổng vượt 24 MiB hay 500 tệp. Bộ lọc không thể nhận diện mọi bí mật. Đừng lưu khóa hay dữ liệu cá nhân vào mã nguồn, ví dụ hoặc ghi chú trong thư mục được theo dõi.
+4. Thư mục ẩn, tệp liên kết, bộ nhớ đệm, thông tin đăng nhập và phần mở rộng ngoài danh sách không được chọn để tải lên. Chương trình dừng lô có dấu hiệu lộ bí mật, xung đột, tệp tải lên vượt 12 MiB hoặc tổng tải lên vượt 24 MiB hay 500 tệp. Bộ lọc không thể nhận diện mọi bí mật. Đừng lưu khóa hay dữ liệu cá nhân vào mã nguồn, ví dụ hoặc ghi chú trong thư mục được theo dõi.
+
+### Khi xóa hoặc đổi tên
+
+Khi bạn xóa một skill, agent hoặc script đã sao lưu, tác vụ chờ **hai lượt quét liên tiếp** có cùng danh sách tệp thiếu. Lần đầu ghi `confirming` và lưu danh sách vào `missing.json` trên máy. Nếu bạn khôi phục tệp trước lượt sau, tác vụ hủy yêu cầu xóa đó. Tác vụ kiểm tra lại nguồn và bản GitHub, sau đó xóa tệp khỏi `profile/` và cập nhật `snapshot.json` trong cùng một commit trên `main`. Khi đổi tên, đường dẫn cũ được gỡ cùng lúc với việc thêm đường dẫn mới. Các thay đổi đi cùng lô sẽ chờ xác nhận.
+
+- Áp dụng cho tệp đã theo dõi trong `~/.codex/skills`, `~/.agents/skills`, `~/.codex/agents`, `~/.codex/scripts`, `~/.agents/scripts` và các script có đuôi được hỗ trợ ở các vị trí khác trong phạm vi quét. Xóa cả thư mục của một skill sẽ gỡ cả tài liệu và tệp phụ đã sao lưu của skill đó.
+- Không tự xóa `~/.codex/AGENTS.md`, cấu hình, quy tắc hay tệp khác ngoài phạm vi trên. Nếu mất cả thư mục nguồn như `~/.codex/skills`, gặp liên kết thay thế tệp, mất quyền đọc hoặc bản GitHub có thay đổi xung đột, tác vụ báo lỗi. Giữ thư mục nguồn, kể cả khi xóa mục cuối cùng trong đó.
+- Trước khi cài lại máy, đợi khoảng **2–4 phút** khi máy có mạng, xem `published` và số `deleted` trong `events.jsonl`, rồi kiểm tra nhánh `main`. Hãy tải ZIP mới nhất. ZIP cũ và lịch sử Git vẫn giữ bản trước khi xóa. Để lấy lại một mục đã xóa nhầm, chép riêng mục đó từ commit trước vào đúng thư mục trên máy. Lượt quét tiếp theo sẽ sao lưu lại.
+- Bộ cài bỏ qua các thành phần phụ thuộc của skill đã gỡ. Nếu thấy `GUIDE REVIEW`, kiểm tra các tham chiếu cũ trong hướng dẫn. Bộ cài vẫn kiểm tra quyền bật đồng bộ và trả mã 2 để báo cần xem lại hướng dẫn.
 
 Một số script dùng từ `token` trong mã phân tích cú pháp. Khi cài, chương trình lưu dấu băm của các dòng dễ bị nhận nhầm trong `known-lines.json` trên máy. Những dòng này chỉ được giữ nguyên trong cùng tệp khi khớp cả với bản đã lưu trên GitHub. Thêm dòng đáng ngờ, sửa nội dung dòng đó hoặc chép sang tệp khác sẽ chặn lô và ghi `error` vào `status.json`.
 
@@ -32,7 +41,7 @@ Get-Content "$dir\events.jsonl" -Tail 10
 python -I -B "$dir\sync.py" --dry-run
 ```
 
-`published` báo đã đẩy và xác minh, `recovered` báo đã đối chiếu được lần ghi trước, `unchanged` báo không có gì mới. Nếu có `error`, xem `reason`. Lần sau tự thử lại. Khi có xung đột, hãy đối chiếu thay đổi trên GitHub và máy trước khi chỉnh sửa. Không xóa `pending.json` hay `baseline.json` để bỏ qua kiểm tra.
+`published` báo đã đẩy và xác minh, `recovered` báo đã đối chiếu được lần ghi trước, `unchanged` báo không có gì mới. `--dry-run` chỉ đếm tệp thêm hoặc sửa trong `files` và tệp dự kiến xóa trong `deleted`, không tính là một lượt xác nhận. Nếu có `error`, xem `reason`. Lần sau tự thử lại. Khi có xung đột, hãy đối chiếu thay đổi trên GitHub và máy trước khi chỉnh sửa. Không xóa `pending.json` hay `baseline.json` để bỏ qua kiểm tra.
 
 | Thao tác | Lệnh PowerShell |
 |---|---|

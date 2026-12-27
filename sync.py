@@ -4,7 +4,7 @@ import base64
 from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timezone
-from hashlib import sha256
+from hashlib import sha1, sha256
 import http.client
 import json
 import os
@@ -46,6 +46,14 @@ LIMIT = 12 * 1024 ** 2
 
 class Blocked(Exception):
     """Only fixed, non-sensitive messages from this exception are logged."""
+
+
+def full_path(path):
+    # Win32 can return ERROR_PATH_NOT_FOUND for an existing long path.
+    raw = str(path.absolute())
+    if os.name != 'nt' or raw.startswith('\\\\?\\'):
+        return path
+    return Path('\\\\?\\UNC\\' + raw[2:] if raw.startswith('\\\\') else '\\\\?\\' + raw)
 
 
 def linked(path):
@@ -153,7 +161,14 @@ def flagged_lines(data):
         yield sha256(data[start:last_end]).hexdigest()
 
 
-def known_lines(profile, files):
+def blob_id(data):
+    """Compute the Git object ID for comparison with GitHub's tree, not for authentication."""
+    header = b'blob %d\0' % len(data)
+    return sha1(header + data, usedforsecurity=False).hexdigest()
+
+
+def known_lines(profile, files, blob_ids=None):
+    profile = full_path(profile)
     result = {}
     for key, digest in files.items():
         path = checked(profile, key)
@@ -161,6 +176,8 @@ def known_lines(profile, files):
             continue
         data = path.read_bytes()
         if sha256(data).hexdigest() == digest:
+            if blob_ids is not None:
+                blob_ids[digest] = blob_id(data)
             hits = list(flagged_lines(data))
             if hits:
                 result[key] = hits
@@ -184,17 +201,62 @@ def check_content(key, payload, files):
         raise Blocked('sensitive or binary content')
 
 
+def deletion_root(key):
+    parts = key.split('/')
+    if any(p in ('', '.', '..', '.git') or p.endswith(('.', ' ')) or
+           re.search(r'[:\\*?<>|"\x00-\x1f]', p) or Path(p).is_reserved() for p in parts):
+        raise Blocked('unsafe deletion path')
+    script = Path(key).suffix.lower() in SCRIPTS
+    if len(parts) == 2 and parts[0] == 'codex' and script:
+        return 'codex'
+    root = '/'.join(parts[:2])
+    if len(parts) >= 3 and root in FOLDERS and (
+            parts[1] in ('skills', 'agents', 'scripts') or script):
+        return root
+    return None
+
+
+def absent(home, candidates):
+    """Require actual absence. A file missing from the filtered scan may still exist."""
+    home = full_path(home)
+    ready = set()
+    for key in sorted(candidates):
+        root = deletion_root(key)
+        if not root:
+            continue
+        if root not in ready:
+            folder = checked(home, '.' + root)
+            if not folder.is_dir():
+                raise Blocked('source root unavailable: ' + root)
+            # Opening the directory distinguishes an unreadable root from an empty one.
+            with os.scandir(folder) as listing:
+                next(listing, None)
+            ready.add(root)
+        path = checked(home, '.' + key)
+        try:
+            meta = path.lstat()
+        except FileNotFoundError:
+            yield key
+        else:
+            if not stat.S_ISREG(meta.st_mode):
+                raise Blocked('unexpected source type')
+
+
 def delta(home, base):
+    original = home
+    home = full_path(home)
     prefs = preferences(checked(home, '.codex/config.toml'))
     data = {}
+    unscanned = set(base['files'])
     seen = {k.casefold(): k for k in base['files']}
     for path in sources(home, base):
         key = path.relative_to(home).as_posix()[1:]
+        unscanned.discard(key)
         if seen.setdefault(key.casefold(), key) != key or any(x.endswith((' ', '.')) for x in key.split('/')):
             raise Blocked('ambiguous path')
         if path.stat().st_size > LIMIT:
             raise Blocked('file over 12 MiB')
-        payload = portable(key, path.read_bytes(), home)
+        payload = portable(key, path.read_bytes(), original)
         if sha256(payload).hexdigest() == base['files'].get(key):
             continue
         check_content(key, payload, base['files'])
@@ -206,6 +268,7 @@ def delta(home, base):
         data[key] = payload
     if sum(map(len, data.values())) > 24 * 1024 ** 2 or len(data) > 500:
         raise Blocked('batch over 24 MiB or 500 files')
+    data.update(dict.fromkeys(absent(home, unscanned)))
     changes = {}
     for key, value in prefs.items():
         old = base['preferences'].get(key)
@@ -229,6 +292,14 @@ def merge(base, remote, payload, prefs):
         left[key] = right[key] = new
 
     for key, data in payload.items():
+        if data is None:
+            if not deletion_root(key) or key not in local['files']:
+                raise Blocked('untracked deletion')
+            if result['files'].get(key) not in (None, local['files'][key]):
+                raise Blocked('remote conflict')
+            local['files'].pop(key)
+            result['files'].pop(key, None)
+            continue
         apply(local['files'], result['files'], key, sha256(data).hexdigest())
     for name, value in prefs.items():
         left, right = local['preferences'], result['preferences']
@@ -251,9 +322,18 @@ def save(path, obj):
     temp.replace(path)
 
 
+def remember_blobs(state, updates):
+    """Cache verified SHA-256 to Git ID mappings for large skill removals."""
+    path = state / 'blob-ids.json'
+    if updates:
+        ids = json.loads(path.read_bytes()) if path.exists() else {}
+        save(path, ids | updates)
+
+
 def cycle(home, state, connect, wait=4, dry=False):
     baseline = state / 'baseline.json'
     pending = state / 'pending.json'
+    missing = state / 'missing.json'
     base = json.loads(baseline.read_bytes())
     remote = None
     recovered = None
@@ -270,23 +350,42 @@ def cycle(home, state, connect, wait=4, dry=False):
             raise Blocked('remote conflict after interruption')
         if not dry:
             pending.unlink()
-    payload, prefs = delta(home, base)
+    try:
+        payload, prefs = delta(home, base)
+    except Exception:
+        if not dry:
+            missing.unlink(missing_ok=True)
+        raise
+    removed = {k: base['files'][k] for k, value in payload.items() if value is None}
+    if not removed and not dry:
+        missing.unlink(missing_ok=True)
     if not payload and not prefs:
         return {'status': 'recovered' if recovered else 'unchanged', 'commit': recovered}
-    summary = {'files': len(payload), 'setting_groups': sorted(prefs)}
+    summary = {'files': len(payload) - len(removed), 'deleted': len(removed),
+               'setting_groups': sorted(prefs)}
     if dry:
         return dict(summary, status='planned')
+    if removed and (not missing.exists() or json.loads(missing.read_bytes()) != removed):
+        save(missing, removed)
+        return dict(summary, status='confirming')
     if wait:
         time.sleep(wait)
         if delta(home, base) != (payload, prefs):
+            missing.unlink(missing_ok=True)
             raise Blocked('source still changing')
     remote = remote or connect()
     parent, current = remote.latest()
     local, result = merge(base, current, payload, prefs)
     if result == current:
         save(baseline, local)
+        missing.unlink(missing_ok=True)
         return dict(summary, status='recovered', commit=parent)
-    commit = remote.prepare(parent, payload, result)
+    outgoing = {k: v for k, v in payload.items() if current['files'].get(k) != result['files'].get(k)}
+    remember_blobs(state, {local['files'][k]: blob_id(v) for k, v in outgoing.items() if v is not None})
+    commit = remote.prepare(parent, outgoing, result)
+    if removed and delta(home, base) != (payload, prefs):
+        missing.unlink(missing_ok=True)
+        raise Blocked('source still changing')
     save(pending, dict(parent=parent, commit=commit, local=local, result=result))
     remote.publish(commit)
     head, observed = remote.latest()
@@ -294,6 +393,7 @@ def cycle(home, state, connect, wait=4, dry=False):
         raise Blocked('pending verification')
     save(baseline, local)
     pending.unlink()
+    missing.unlink(missing_ok=True)
     return dict(summary, status='published', commit=commit)
 
 
@@ -350,28 +450,46 @@ class GitHub:
         self.snapshot = json.loads(base64.b64decode(item['content']))
         return head, self.snapshot
 
-    def verify_files(self, payload):
-        if not payload:
-            return
-        tree = self.request(self.prefix + '/git/trees/' + self.tree + '?recursive=1')
+    def tree_files(self, sha):
+        tree = self.request(self.prefix + '/git/trees/' + sha + '?recursive=1')
         if tree.get('truncated'):
             raise Blocked('incomplete remote tree')
-        files = {item['path'].casefold(): item for item in tree['tree']}
+        files = {}
+        for item in tree['tree']:
+            if item.get('type') == 'tree':
+                continue
+            key = item['path'].casefold()
+            if key in files:
+                raise Blocked('ambiguous remote path')
+            files[key] = item
+        return files
+
+    def verify_files(self, payload):
+        if not payload:
+            return {}
+        files = self.tree_files(self.tree)
+        cache = ROOT / 'blob-ids.json'
+        ids = json.loads(cache.read_bytes()) if cache.exists() else {}
         for key in payload:
             path = 'profile/' + key
             entry = files.get(path.casefold())
             old = self.snapshot['files'].get(key)
-            if not entry and not old:
+            if not entry and not old and payload[key] is not None:
                 check_content(key, payload[key], {})
                 continue
             if not old or not entry or entry['path'] != path or entry['mode'] != '100644':
                 raise Blocked('remote file conflict')
+            if payload[key] is None and old in ids:
+                if entry['sha'] != ids[old]:
+                    raise Blocked('remote file differs from manifest')
+                continue
             blob = self.request(self.prefix + '/git/blobs/' + entry['sha'])
             previous = base64.b64decode(blob['content'])
             if sha256(previous).hexdigest() != old:
                 raise Blocked('remote file differs from manifest')
-            if Counter(flagged_lines(payload[key])) - Counter(flagged_lines(previous)):
+            if payload[key] is not None and Counter(flagged_lines(payload[key])) - Counter(flagged_lines(previous)):
                 raise Blocked('sensitive or binary content')
+        return files
 
     def entries(self, payload, info):
         entries = []
@@ -381,7 +499,12 @@ class GitHub:
             raise Blocked('manifest over 1 MiB')
         for name, data in updates.items():
             entry = dict(path=name, mode='100644', type='blob')
-            if len(data) < 256 * 1024:
+            if data is None:
+                key = name.removeprefix('profile/')
+                if not deletion_root(key) or key not in self.snapshot['files'] or key in info['files']:
+                    raise Blocked('untracked deletion')
+                entry['sha'] = None
+            elif len(data) < 256 * 1024:
                 entry['content'] = data.decode('utf8')
             else:
                 blob = dict(encoding='base64', content=base64.b64encode(data).decode('ascii'))
@@ -389,13 +512,28 @@ class GitHub:
             entries.append(entry)
         return entries
 
+    def verify_deletion_tree(self, before, sha, payload, info):
+        expected = {v['path']: (v['mode'], v['sha']) for v in before.values()}
+        for key, data in payload.items():
+            path = 'profile/' + key
+            if data is None:
+                expected.pop(path)
+            else:
+                expected[path] = ('100644', blob_id(data))
+        expected['snapshot.json'] = ('100644', blob_id(encoded(info)))
+        actual = {v['path']: (v['mode'], v['sha']) for v in self.tree_files(sha).values()}
+        if actual != expected:
+            raise Blocked('unexpected deletion tree')
+
     def prepare(self, parent, payload, info):
-        self.verify_files(payload)
+        before = self.verify_files(payload)
         self.check_owner()
         body = dict(base_tree=self.tree, tree=self.entries(payload, info))
         tree = self.request(self.prefix + '/git/trees', 'POST', body)
         if tree.get('truncated'):
             raise Blocked('incomplete tree')
+        if None in payload.values():
+            self.verify_deletion_tree(before, tree['sha'], payload, info)
         body = dict(message='Sync Codex profile and portable settings', tree=tree['sha'], parents=[parent])
         return self.request(self.prefix + '/git/commits', 'POST', body)['sha']
 
@@ -429,7 +567,9 @@ def main():
         if not base.is_file():
             base = ROOT / 'snapshot.json'
         files, prefs = delta(home, json.loads(base.read_bytes()))
-        print(json.dumps(dict(files=len(files), setting_groups=sorted(prefs), upload=False)))
+        deleted = sum(v is None for v in files.values())
+        print(json.dumps(dict(files=len(files) - deleted, deleted=deleted,
+                              setting_groups=sorted(prefs), upload=False)))
         return 0
     if ROOT != Path(os.environ['LOCALAPPDATA']) / 'CodexProfileSync':
         raise SystemExit('Use the installed copy')

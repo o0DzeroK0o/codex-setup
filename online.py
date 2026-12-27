@@ -10,6 +10,8 @@ import tomllib
 import urllib.request
 import zipfile
 
+GUIDE_REVIEW = 3
+
 
 def run(*cmd, cwd=None, capture=False, timeout=1800):
     if str(cmd[0]).endswith('.cmd'):
@@ -193,9 +195,26 @@ def setup(home, info, safe_path, merge_config, commit):
         config = step(name, builder, arg)
         if config:
             step('MCP ' + name, register, name, config)
+    files = info['files']
     for name in ('web-api-check', 'local-decisions'):
-        step(name, runtime, root, name)
-    step('Validate guides', run, sys.executable, '-I', '-B', root / 'skills/lauren-verify/scripts/check_install.py')
+        needed = ['SKILL.md', 'assets/requirements.txt']
+        if name == 'local-decisions':
+            needed.append('scripts/model_files.py')
+        if all(f'codex/skills/{name}/{path}' in files for path in needed):
+            step(name, runtime, root, name)
+    checks = ['SKILL.md', 'scripts/check_install.py', 'scripts/check_guides.py', 'scripts/check_routes.py']
+    if all('codex/skills/lauren-verify/' + path in files for path in checks):
+        print('\n>> Validate guides', flush=True)
+        try:
+            run(sys.executable, '-I', '-B', root / 'skills/lauren-verify/scripts/check_install.py')
+        except subprocess.CalledProcessError as exc:
+            if exc.returncode == 1 and not issues:
+                print('GUIDE REVIEW. Check references in AGENTS.md after removing skills.')
+                return GUIDE_REVIEW
+            issues.append('Validate guides')
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            print('INCOMPLETE: Validate guides', exc)
+            issues.append('Validate guides')
     if issues:
         print('\nFiles restored. Retry Setup.cmd after resolving:', ', '.join(issues))
         return 2
