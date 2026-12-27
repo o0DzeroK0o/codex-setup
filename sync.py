@@ -212,7 +212,8 @@ def check_content(key, payload, files):
 def deletion_root(key):
     parts = key.split('/')
     if any(p in ('', '.', '..', '.git') or p.endswith(('.', ' ')) or
-           re.search(r'[:\\*?<>|"\x00-\x1f]', p) or Path(p).is_reserved() for p in parts):
+           re.search(r'[:\\*?<>|"\x00-\x1f]', p) or
+           (os.path.isreserved(p) if hasattr(os.path, 'isreserved') else Path(p).is_reserved()) for p in parts):
         raise Blocked('unsafe deletion path')
     script = Path(key).suffix.lower() in SCRIPTS
     if len(parts) == 2 and parts[0] == 'codex' and script:

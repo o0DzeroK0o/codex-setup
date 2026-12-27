@@ -32,7 +32,7 @@ def safe_path(base, key, checked=None):
     for part in key.split('/'):
         if (not part or part.startswith('..') or part in {'.', '.git'}
                 or part.endswith(('.', ' ')) or re.search(r'[:\\*?<>|"\x00-\x1f]', part)
-                or Path(part).is_reserved()):
+                or (os.path.isreserved(part) if hasattr(os.path, 'isreserved') else Path(part).is_reserved())):
             raise ValueError('unsafe path ' + key)
         path = path / part
         if checked is not None and path in checked:
@@ -75,6 +75,20 @@ def render(home, key, data):
         cmd['command'] = cmd['command'].replace('{{PYTHON}}', sys.executable).replace('{{GUIDE_HOOK}}', str(hook))
         return (json.dumps(example, indent=2) + '\n').encode()
     return data
+
+
+def same_template(before, after):
+    """Only a change to the Python path in our generated example is safe to refresh."""
+    try:
+        cmd = json.loads(before)['hooks']['PostToolUse'][0]['hooks'][0]['command']
+        match = re.match(r'^"([^"]+[\\/]python\.exe)" -I -B -S "', cmd, re.I)
+        if match and Path(match[1]).is_absolute():
+            old = json.dumps(match[1])[1:-1].encode()
+            new = json.dumps(sys.executable)[1:-1].encode()
+            return before.replace(old, new, 1) == after
+    except (ValueError, KeyError, IndexError, TypeError):
+        return False
+    return False
 
 
 def table(header, params):
@@ -175,7 +189,7 @@ def restore(home, args, info):
         before = dest.read_bytes() if dest.exists() else None
         if data != before:
             changes.append((dest, before, data))
-            if before is not None and not args.replace:
+            if before is not None and not args.replace and not (key == EXAMPLE and same_template(before, data)):
                 conflicts.append(key)
     config = safe_path(home, CONFIG)
     old = config.read_bytes() if config.exists() else None
@@ -195,7 +209,7 @@ def restore(home, args, info):
 
 
 def main():
-    cli = argparse.ArgumentParser(description=__doc__)
+    cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument('--target', type=Path, help='Destination user directory. Implies --files-only.')
     cli.add_argument('--files-only', action='store_true', help='Skip all downloads and tool installation')
     mode = cli.add_mutually_exclusive_group()
