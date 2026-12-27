@@ -33,9 +33,14 @@ class Restore(unittest.TestCase):
 
     def test_fresh_repeat_and_readback(self):
         self.assertIn('FILES OK', self.invoke())
-        self.assertEqual(62, len(list(self.codex.glob('skills/*/SKILL.md'))))
+        files = json.loads((REPO / 'snapshot.json').read_bytes())['files']
+        skills = {p for p in files if p.startswith('codex/skills/') and p.endswith('/SKILL.md') and p.count('/') == 3}
+        self.assertGreaterEqual(len(skills), 62)
+        self.assertEqual(skills, {p.relative_to(self.dest).as_posix()[1:] for p in self.codex.glob('skills/*/SKILL.md')})
         self.assertTrue((self.dest / '.agents/skills/lauren-harness/SKILL.md').is_file())
-        self.assertEqual(2, len(list(self.codex.glob('agents/*.toml'))))
+        agents = {p for p in files if p.startswith('codex/agents/') and p.endswith('.toml') and p.count('/') == 2}
+        self.assertTrue({'codex/agents/harness_critic.toml', 'codex/agents/evidence_reviewer.toml'} <= agents)
+        self.assertEqual(agents, {p.relative_to(self.dest).as_posix()[1:] for p in self.codex.glob('agents/*.toml')})
         marker = self.codex / 'AGENTS.md'
         old = marker.stat().st_mtime_ns
         self.assertIn('changed=0', self.invoke())

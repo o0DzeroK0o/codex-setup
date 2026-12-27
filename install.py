@@ -53,8 +53,10 @@ def snapshot():
     files = info['files']
     seen, checked = set(), set()
     for key in files:
-        if (key.casefold() in seen or not (key.startswith(('agents/skills/', 'codex/skills/',
-                'codex/project-workflow/', 'codex/agents/')) or key in {
+        root_script = re.fullmatch(r'codex/[^./][^/]*\.(?:py|ps1|psm1|cmd|bat|sh|bash|js|cjs|mjs|ts|rb|lua|pl)', key, re.I)
+        if (key.casefold() in seen or not (root_script or key.startswith(('agents/skills/', 'codex/skills/',
+                'codex/project-workflow/', 'codex/agents/', 'codex/scripts/', 'agents/scripts/',
+                'codex/prompts/', 'codex/rules/', 'codex/hooks/')) or key in {
                     'codex/AGENTS.md', 'codex/tools/puppeteer/package.json',
                     'codex/tools/puppeteer/package-lock.json'})):
             raise ValueError('unsafe file ' + key)
@@ -210,7 +212,15 @@ def main():
         if not (args.dry_run or args.check or args.files_only or args.target):
             sys.path.insert(0, str(ROOT))
             import online
-            return online.setup(home, info, safe_path, merge_config, commit)
+            code = online.setup(home, info, safe_path, merge_config, commit)
+            if code == 0:
+                print('Checking GitHub owner before enabling automatic backup...', flush=True)
+                result = subprocess.run([sys.executable, '-I', '-B', '-X', 'utf8',
+                                         ROOT / 'enable_sync.py', '--enable'])
+                if result.returncode:
+                    print('Auto-sync pending. Check GitHub sign-in and run enable_sync.py --enable.')
+                    return 2
+            return code
         return 0
     except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         print('ERROR:', exc, file=sys.stderr)

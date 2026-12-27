@@ -1,6 +1,6 @@
 # Khôi phục Codex trên Windows
 
-Bản chụp ngày 27/12/2026 cho Windows x64. Sau khi cài lại máy, đăng nhập GitHub, [tải bản ZIP riêng tư](https://github.com/o0DzeroK0o/codex-setup/archive/refs/heads/main.zip), giải nén vào thư mục ngắn và nhấp đúp **`Setup.cmd`**. Chạy bằng tài khoản Windows sẽ dùng Codex, đóng Codex trong lúc cài.
+Sau khi cài lại Windows x64, đăng nhập GitHub, [tải bản ZIP mới nhất](https://github.com/o0DzeroK0o/codex-setup/archive/refs/heads/main.zip), giải nén vào thư mục ngắn và nhấp đúp **`Setup.cmd`**. Chạy bằng tài khoản Windows sẽ dùng Codex, đóng Codex trong lúc cài.
 
 Cần Internet, Microsoft Store và [App Installer có WinGet](https://learn.microsoft.com/windows/package-manager/winget/). Hãy để cửa sổ mở đến khi có kết quả. WinGet được gọi với tùy chọn chấp nhận điều khoản gói và nguồn. Windows có thể yêu cầu xác nhận cài ứng dụng. Bộ cài tải cả trình duyệt, PyTorch và mô hình Laya khoảng 678 MB, nên hãy để trống vài GB.
 
@@ -8,11 +8,42 @@ Cần Internet, Microsoft Store và [App Installer có WinGet](https://learn.mic
 - **`FILES OK`** xác nhận phần tệp đã khôi phục. Nếu cuối màn hình có `INCOMPLETE`, xem tên bước lỗi và chạy lại sau khi khắc phục. Mã 2 của bước cài trực tuyến báo còn thiếu thành phần.
 - **`Conflict`** cho biết tệp được quản lý đã khác bản chụp. Bộ cài dừng trước khi chép. Kiểm tra tệp được nêu trước khi chọn ghi đè.
 
+## Sao lưu tự động
+
+Windows Task Scheduler chạy **Codex-ProfileSync-o0DzeroK0o** mỗi 2 phút trong phiên đăng nhập của bạn. Có thể đóng Codex và xóa thư mục giải nén sau khi thiết lập thành công. Thay đổi giữa hai lượt quét được gộp lại. Khi máy tắt, ngủ hoặc mất mạng, chương trình sẽ kiểm tra trạng thái hiện tại khi chạy được trở lại.
+
+1. Chương trình đọc các tệp văn bản mới và đã sửa trong `~/.codex/skills`, `~/.agents/skills`, `~/.codex/agents`, `project-workflow`, `scripts`, `rules`, `prompts`, `hooks` của Codex và `~/.agents/scripts`. Có cả `~/.codex/AGENTS.md`, script phổ biến ngay dưới `~/.codex` và hai tệp khai báo gói Puppeteer. Các phần mở rộng được chọn trong `sync.py`.
+2. Từ `config.toml`, chương trình chỉ trích xuất lựa chọn model, mức suy luận, ngữ cảnh, tính năng bật/tắt, một số tùy chọn ứng dụng, Windows và trạng thái plugin tích hợp, ECC, REA. Không sao chép nguyên tệp, biến môi trường MCP, URL máy chủ, danh sách dự án hay quyền đã duyệt. Phiên bản phần mềm trong bộ cài vẫn được ghim riêng.
+3. Chương trình kiểm tra hai lần cách nhau 4 giây khi có thay đổi, dùng Git Credential Manager để xác minh tài khoản chủ sở hữu và đúng repo riêng tư. Chỉ ghi các tệp thuộc `profile/` và `snapshot.json` vào cùng một commit trên `main` qua API GitHub, sau đó đọc lại kết quả. Phiên bản đã tải về máy là bản tĩnh. Lấy bản mới nhất trên GitHub khi cần khôi phục.
+4. Tệp bị xóa hoặc đổi tên trên máy vẫn còn bản cũ trên GitHub. Thư mục ẩn, tệp liên kết, bộ nhớ đệm, thông tin đăng nhập và phần mở rộng ngoài danh sách không được chọn. Chương trình dừng lô có dấu hiệu lộ bí mật, xung đột, tệp vượt 12 MiB hoặc tổng vượt 24 MiB hay 500 tệp. Bộ lọc không thể nhận diện mọi bí mật. Đừng lưu khóa hay dữ liệu cá nhân vào mã nguồn, ví dụ hoặc ghi chú trong thư mục được theo dõi.
+
+Sau khi cài Windows mới, bước cuối của `Setup.cmd` chỉ đăng ký tác vụ khi Git Credential Manager có tài khoản `o0DzeroK0o` và kiểm tra được quyền ghi repo riêng tư. Nếu báo `Auto-sync pending`, đăng nhập GitHub trong Git Credential Manager rồi chạy `python -I -B enable_sync.py --enable` một lần tại thư mục giải nén. Các chế độ thử, kiểm tra và chỉ chép tệp không tạo lịch. Tác vụ đã tạm dừng được giữ nguyên khi chạy lại bộ cài.
+
+### Kiểm tra và điều khiển bằng PowerShell
+
+```powershell
+$task = "Codex-ProfileSync-o0DzeroK0o"
+$dir = "$env:LOCALAPPDATA\CodexProfileSync"
+Get-ScheduledTaskInfo -TaskName $task
+Get-Content "$dir\status.json"
+Get-Content "$dir\events.jsonl" -Tail 10
+python -I -B "$dir\sync.py" --dry-run
+```
+
+`published` báo đã đẩy và xác minh, `recovered` báo đã đối chiếu được lần ghi trước, `unchanged` báo không có gì mới. Nếu có `error`, xem `reason`. Lần sau tự thử lại. Khi có xung đột, hãy đối chiếu thay đổi trên GitHub và máy trước khi chỉnh sửa. Không xóa `pending.json` hay `baseline.json` để bỏ qua kiểm tra.
+
+| Thao tác | Lệnh PowerShell |
+|---|---|
+| Tạm dừng | `Disable-ScheduledTask -TaskName $task` |
+| Bật lại | `Enable-ScheduledTask -TaskName $task` |
+| Chạy ngay | `Start-ScheduledTask -TaskName $task` |
+| Gỡ lịch | `Unregister-ScheduledTask -TaskName $task` |
+
 ## Những gì được khôi phục
 
 | Thành phần | Cách thực hiện |
 |---|---|
-| 62 skill trong `~/.codex/skills` và `lauren-harness` trong `~/.agents/skills` | Chép từ 1.033 tệp đã chọn trong `profile/`, kiểm tra SHA-256 theo `snapshot.json`. Có cả 32 VC, 16 SOP, tài liệu, mẫu, mã nguồn và bài kiểm thử. |
+| Skill trong `~/.codex/skills` và `~/.agents/skills` | Chép từ `profile/`, kiểm tra SHA-256 theo `snapshot.json`. Bản đầu có 63 skill gồm 32 VC, 16 SOP, tài liệu, mẫu, mã nguồn và bài kiểm thử. |
 | Hướng dẫn và agent | Khôi phục `~/.codex/AGENTS.md`, `agents/evidence_reviewer.toml`, `agents/harness_critic.toml`, `project-workflow/` và mẫu hook với đường dẫn mới. Mẫu hook không tự bật. |
 | Cấu hình | Ghép các mục còn thiếu trong `~/.codex/config.toml`. Giữ lựa chọn hiện có, kể cả plugin đã tắt. Các mục `skills`, `desktop` và `windows` đã có được giữ nguyên cả nhóm. |
 | Phần mềm | Khi thiếu, cài Python 3.12, Git, Node.js LTS, Codex CLI 0.169.0, [Codex Desktop](https://apps.microsoft.com/detail/9plm9xgg6vks), FFmpeg, uv và thư viện của project-workflow. Dùng bản phần mềm đã có nếu tìm thấy. |
@@ -43,4 +74,4 @@ Khi một tệp cũ cần thay đổi, bộ cài giữ bản cũ trong `%USERPRO
 
 ## Kiểm tra bộ cài
 
-Từ thư mục repo có Python 3.12 và Node.js, chạy `python -B -X utf8 -m unittest discover -s tests -v`. Các ca thử dùng thư mục tạm, có cả lỗi tải mạng giả lập. Xem tổng kết unittest ở cuối. Không có thao tác tự đồng bộ hay tự đẩy thay đổi lên GitHub. Bản ZIP chỉ chứa trạng thái tại thời điểm xuất.
+Từ thư mục repo có Python 3.12 và Node.js, chạy `python -B -X utf8 -m unittest discover -s tests -v`. Các ca thử dùng thư mục tạm và GitHub giả lập, có cả lỗi tải mạng và gián đoạn sau khi ghi. Xem tổng kết unittest ở cuối.

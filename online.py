@@ -83,7 +83,8 @@ def plugin(root, name, meta):
     if old and old.get('source', '').lower().rstrip('/').removesuffix('.git') != meta['source'].lower().removesuffix('.git'):
         raise ValueError('Different marketplace already configured: ' + name)
     if cfg.get('plugins', {}).get(key, {}).get('enabled') is False:
-        raise ValueError('Kept disabled plugin: ' + key)
+        print('Kept disabled plugin:', key)
+        return
     if not old:
         run(codex(), 'plugin', 'marketplace', 'add', meta['source'], '--ref', meta['ref'], timeout=600)
     cache = root / 'plugins/cache' / name / name / meta['version']
