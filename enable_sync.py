@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 import sync
-from install import atomic
+from install import PROFILE, atomic, snapshot
 
 NAME = 'Codex-ProfileSync-o0DzeroK0o'
 REGISTER = r"""
@@ -38,7 +38,7 @@ Register-ScheduledTask -TaskName $name -Action $action -Trigger $trigger -Princi
 """
 
 
-def install_task():
+def install_task(current):
     folder = Path(os.environ['LOCALAPPDATA']) / 'CodexProfileSync'
     desktop_python = Path(sys.executable).with_name('pythonw.exe')
     if sync.linked(folder) or not desktop_python.is_file():
@@ -52,6 +52,9 @@ def install_task():
     baseline = folder / 'baseline.json'
     if not baseline.exists():
         atomic(baseline, (ROOT / 'snapshot.json').read_bytes())
+    # Only retain digests of pre-existing matches verified against the private copy.
+    verified = {k: v for k, v in snapshot()['files'].items() if current['files'].get(k) == v}
+    atomic(folder / 'known-lines.json', sync.encoded(sync.known_lines(PROFILE, verified)))
     source = (ROOT / 'sync.py').read_bytes()
     installed = folder / 'sync.py'
     if not installed.exists() or installed.read_bytes() != source:
@@ -69,7 +72,7 @@ def main():
         _, current = remote.latest()
         if not current.get('files') or not current.get('preferences'):
             raise sync.Blocked('invalid remote manifest')
-        install_task()
+        install_task(current)
         return 0
     except Exception as exc:
         print('Sync not configured:', str(exc) if isinstance(exc, sync.Blocked) else type(exc).__name__)

@@ -17,6 +17,8 @@ Windows Task Scheduler chạy **Codex-ProfileSync-o0DzeroK0o** mỗi 2 phút tro
 3. Chương trình kiểm tra hai lần cách nhau 4 giây khi có thay đổi, dùng Git Credential Manager để xác minh tài khoản chủ sở hữu và đúng repo riêng tư. Chỉ ghi các tệp thuộc `profile/` và `snapshot.json` vào cùng một commit trên `main` qua API GitHub, sau đó đọc lại kết quả. Phiên bản đã tải về máy là bản tĩnh. Lấy bản mới nhất trên GitHub khi cần khôi phục.
 4. Tệp bị xóa hoặc đổi tên trên máy vẫn còn bản cũ trên GitHub. Thư mục ẩn, tệp liên kết, bộ nhớ đệm, thông tin đăng nhập và phần mở rộng ngoài danh sách không được chọn. Chương trình dừng lô có dấu hiệu lộ bí mật, xung đột, tệp vượt 12 MiB hoặc tổng vượt 24 MiB hay 500 tệp. Bộ lọc không thể nhận diện mọi bí mật. Đừng lưu khóa hay dữ liệu cá nhân vào mã nguồn, ví dụ hoặc ghi chú trong thư mục được theo dõi.
 
+Một số script dùng từ `token` trong mã phân tích cú pháp. Khi cài, chương trình lưu dấu băm của các dòng dễ bị nhận nhầm trong `known-lines.json` trên máy. Những dòng này chỉ được giữ nguyên trong cùng tệp khi khớp cả với bản đã lưu trên GitHub. Thêm dòng đáng ngờ, sửa nội dung dòng đó hoặc chép sang tệp khác sẽ chặn lô và ghi `error` vào `status.json`.
+
 Sau khi cài Windows mới, bước cuối của `Setup.cmd` chỉ đăng ký tác vụ khi Git Credential Manager có tài khoản `o0DzeroK0o` và kiểm tra được quyền ghi repo riêng tư. Nếu báo `Auto-sync pending`, đăng nhập GitHub trong Git Credential Manager rồi chạy `python -I -B enable_sync.py --enable` một lần tại thư mục giải nén. Các chế độ thử, kiểm tra và chỉ chép tệp không tạo lịch. Tác vụ đã tạm dừng được giữ nguyên khi chạy lại bộ cài.
 
 ### Kiểm tra và điều khiển bằng PowerShell

@@ -103,6 +103,40 @@ class SyncTests(unittest.TestCase):
             self.tick()
         self.assertFalse(self.server.payloads)
 
+    def test_unchanged_parser_code_is_not_a_new_secret(self):
+        key = 'codex/skills/vi/parse.ts'
+        script = self.src / 'parse.ts'
+        old = b'const token = parser.currentToken();\n'
+        script.write_bytes(old)
+        self.assertTrue(sync.SECRET.search(old))
+        digest = sync.sha256(old).hexdigest()
+        self.server.info['files'][key] = digest
+        sync.save(self.state / 'baseline.json', self.server.info)
+        original = self.state / 'profile' / key
+        original.parent.mkdir(parents=True)
+        original.write_bytes(old)
+        with mock.patch.object(sync, 'ROOT', self.state):
+            script.write_bytes(old + b'// edit\n')
+            self.assertEqual(self.tick(dry=True)['status'], 'planned')
+            originals = sync.known_lines(self.state / 'profile', {key: digest})
+            self.assertEqual(list(originals), [key])
+            self.assertNotIn('currentToken', json.dumps(originals))
+            self.assertEqual(sync.known_lines(self.state / 'profile', {key: 'wrong'}), {})
+            sync.save(self.state / 'known-lines.json', originals)
+            original.unlink()
+            self.assertEqual(self.tick()['status'], 'published')
+            self.assertEqual(self.tick()['status'], 'unchanged')
+            for modified in (old + b'token = "private-value"\n', old * 2,
+                             b'const token = "different";\n', old + b'api_key =\n"another-value"'):
+                script.write_bytes(modified)
+                with self.assertRaisesRegex(sync.Blocked, 'sensitive'):
+                    self.tick()
+            script.write_bytes(old)
+            (self.src / 'unrelated.ts').write_bytes(old)
+            with self.assertRaisesRegex(sync.Blocked, 'sensitive'):
+                self.tick()
+            self.assertEqual(len(self.server.payloads), 1)
+
     def test_lost_ack_then_new_edit(self):
         self.server.lost = True
         with self.assertRaises(TimeoutError):
@@ -124,6 +158,24 @@ class SyncTests(unittest.TestCase):
                 self.tick()
         self.assertEqual(self.tick()['status'], 'published')
         self.assertEqual(len(self.server.payloads), 1)
+
+    def test_upload_checks_actual_previous_lines_even_if_local_cache_allows(self):
+        client = object.__new__(sync.GitHub)
+        client.tree = 'a' * 40
+        key = 'codex/scripts/parse.ts'
+        old = b'const token = parser.currentToken();\n'
+        client.snapshot = {'files': {key: sync.sha256(old).hexdigest()}}
+        entry = dict(path='profile/' + key, mode='100644', sha='blob')
+        def read(path):
+            if '/trees/' in path:
+                return {'tree': [entry]}
+            return {'content': sync.base64.b64encode(old)}
+        with mock.patch.object(client, 'request', side_effect=read):
+            client.verify_files({key: old + b'// edit\n'})
+            with self.assertRaisesRegex(sync.Blocked, 'sensitive'):
+                client.verify_files({key: old + b'password = "new-value"'})
+            with self.assertRaisesRegex(sync.Blocked, 'sensitive'):
+                client.verify_files({'codex/scripts/new.ts': old})
 
     def test_remote_conflict(self):
         self.server.info['files']['codex/skills/vi/SKILL.md'] = 'foreign'

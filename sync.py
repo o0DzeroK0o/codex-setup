@@ -1,6 +1,7 @@
 """One-way backup. Read selected files as data, never import or execute them."""
 import argparse
 import base64
+from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -140,6 +141,49 @@ def preferences(path):
     return result
 
 
+def flagged_lines(data):
+    """Fingerprint whole lines, including all lines of a multiline match."""
+    last_end = -1
+    for match in SECRET.finditer(data):
+        if match.end() <= last_end:
+            continue
+        start = data.rfind(b'\n', 0, match.start()) + 1
+        end = data.find(b'\n', match.end())
+        last_end = len(data) if end == -1 else end
+        yield sha256(data[start:last_end]).hexdigest()
+
+
+def known_lines(profile, files):
+    result = {}
+    for key, digest in files.items():
+        path = checked(profile, key)
+        if not path.is_file() or path.stat().st_size > LIMIT:
+            continue
+        data = path.read_bytes()
+        if sha256(data).hexdigest() == digest:
+            hits = list(flagged_lines(data))
+            if hits:
+                result[key] = hits
+    return result
+
+
+def check_content(key, payload, files):
+    if SECRET.search(key.encode()) or b'\0' in payload or b'PRIVATE KEY-----' in payload.upper():
+        raise Blocked('sensitive or binary content')
+    hits = Counter(flagged_lines(payload))
+    if not hits:
+        return
+    if key not in files:
+        raise Blocked('sensitive or binary content')
+    cached = ROOT / 'known-lines.json'
+    if cached.exists():
+        known = json.loads(cached.read_bytes())
+    else:
+        known = known_lines(ROOT / 'profile', {key: files[key]})
+    if hits - Counter(known.get(key, [])):
+        raise Blocked('sensitive or binary content')
+
+
 def delta(home, base):
     prefs = preferences(checked(home, '.codex/config.toml'))
     data = {}
@@ -153,8 +197,7 @@ def delta(home, base):
         payload = portable(key, path.read_bytes(), home)
         if sha256(payload).hexdigest() == base['files'].get(key):
             continue
-        if SECRET.search(key.encode()) or SECRET.search(payload) or b'\0' in payload:
-            raise Blocked('sensitive or binary content')
+        check_content(key, payload, base['files'])
         payload.decode('utf8')
         if key.endswith('.toml'):
             tomllib.loads(payload.decode('utf-8-sig'))
@@ -319,12 +362,16 @@ class GitHub:
             entry = files.get(path.casefold())
             old = self.snapshot['files'].get(key)
             if not entry and not old:
+                check_content(key, payload[key], {})
                 continue
             if not old or not entry or entry['path'] != path or entry['mode'] != '100644':
                 raise Blocked('remote file conflict')
             blob = self.request(self.prefix + '/git/blobs/' + entry['sha'])
-            if sha256(base64.b64decode(blob['content'])).hexdigest() != old:
+            previous = base64.b64decode(blob['content'])
+            if sha256(previous).hexdigest() != old:
                 raise Blocked('remote file differs from manifest')
+            if Counter(flagged_lines(payload[key])) - Counter(flagged_lines(previous)):
+                raise Blocked('sensitive or binary content')
 
     def entries(self, payload, info):
         entries = []
