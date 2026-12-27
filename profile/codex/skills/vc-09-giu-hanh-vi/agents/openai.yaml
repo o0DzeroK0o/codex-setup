@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT09 · Bảo toàn hành vi"
+  short_description: "Ghi nhận kết quả chuẩn trước khi chỉnh cấu trúc"
+  default_prompt: "Dùng $vc-09-giu-hanh-vi để ghi nhận hành vi đang được chấp nhận trước khi đổi cấu trúc và kiểm tra lại sau thay đổi."

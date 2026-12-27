@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT30 · Cô lập từng lượt đánh giá"
+  short_description: "Ngăn lẫn lời giải và trạng thái giữa các lượt chạy"
+  default_prompt: "Dùng $vc-30-co-lap-luot để kiểm tra các lượt thử có cùng trạng thái gốc và không bị lẫn dữ liệu từ lời giải trước."

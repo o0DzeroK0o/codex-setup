@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "02",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Approved outcome and acceptance case IDs": "",
+    "Current revision, entry point and affected interfaces": "",
+    "Constraints, dependencies and available test environments": ""
+  },
+  "steps": {
+    "Decide whether one reproducer and one focused edit already cover the task. If yes, record that single increment and its check.": "",
+    "Otherwise turn the ticket into neutral questions about inputs, callers, storage and current failures. Inspect current code before adopting the suggested fix.": "",
+    "Trace the user action through affected boundaries. Record paths and symbols, one preferred precedent and any contradictory evidence.": "",
+    "Order the smallest observable increments. Give each its prerequisites, files in scope, expected result, test and recovery action. Label simulated dependencies.": "",
+    "Review shared contracts and irreversible steps with their owners as required. Hand off only the next unblocked increment. Replan if observed behavior contradicts a dependency.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "Every planned increment maps to an approved outcome or an explicit risk reduction.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "Each dependency has a named producer and a testable handoff. No step relies on an unverified later step.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The last check exercises the real integration. Stub results are clearly separated from integration evidence.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

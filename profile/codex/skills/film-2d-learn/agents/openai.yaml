@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kiểm phim và lưu bài học"
+  short_description: "Cải thiện bộ skill bằng bằng chứng theo từng kênh"
+  default_prompt: "Dùng $film-2d-learn để so sánh trước-sau, kiểm lỗi hồi quy và lưu bài học cho đúng kênh."

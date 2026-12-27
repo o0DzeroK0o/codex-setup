@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 02 · Incremental planning"
+  short_description: "Turn a cross-layer change into testable increments"
+  default_prompt: "Use $sop-02-plan to split this change into observable increments with dependencies, checks and recovery paths."
+
+policy:
+  allow_implicit_invocation: true

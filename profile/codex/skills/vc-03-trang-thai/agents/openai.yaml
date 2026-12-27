@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT03 · Mô hình trạng thái"
+  short_description: "Lập bảng trạng thái và chuyển đổi hợp lệ"
+  default_prompt: "Dùng $vc-03-trang-thai để lập bảng trạng thái, thao tác hợp lệ và ngoại lệ của đối tượng đang xét."

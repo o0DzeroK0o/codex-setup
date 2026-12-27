@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "12",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Original user actions, expected state and permission to use a test account": "",
+    "Browser, build, seeded data and clean session": "",
+    "Existing test, prior result, assertion list and skip status": ""
+  },
+  "steps": {
+    "Establish the test identity, starting data and browser state. Preserve the original test and capture the initial screen or page state.": "",
+    "Replay the exact action. Locate the first mismatch and record the selected control, input, resulting state and any relevant response without retaining sensitive data.": "",
+    "Determine whether the wrong element was selected, the fixture is stale, the app violates the rule or the requirement is unclear. Fix only the confirmed cause.": "",
+    "Rerun the original input and a nearby control. Where persistence is required, reload or reopen the record in a clean session and compare stored and displayed results.": "",
+    "Compare the old and new tests. Check changed selectors, assertions, input values, skipped counts and fixme markers. Retain reproducible evidence of the user-visible outcome.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "The result is reproduced from a documented state and the failing layer is evidenced.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The original input and control both exercise the intended element and produce the approved result. Required persistence survives reopening.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "No scenario disappeared or became weaker to make the suite pass. Every prior skip or new exception is accounted for.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

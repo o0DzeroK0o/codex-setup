@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT08 · Khôi phục phiên làm việc"
+  short_description: "Đối soát tiến độ và tiếp tục sau khi bị gián đoạn"
+  default_prompt: "Dùng $vc-08-tiep-tuc để tiếp tục phiên bị ngắt, xác nhận các tác động đang dở và xử lý bước còn thiếu đầu tiên."

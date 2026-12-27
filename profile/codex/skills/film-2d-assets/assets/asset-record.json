@@ -1,0 +1,18 @@
+{
+  "asset_id": "asset-001",
+  "channel_id": null,
+  "version": 1,
+  "kind": "character",
+  "status": "draft",
+  "source_files": [],
+  "render_files": [],
+  "coordinate_system": null,
+  "bounds": null,
+  "pivot": null,
+  "sockets": {},
+  "states": [],
+  "identity_locks": [],
+  "provenance": [],
+  "checks": [],
+  "notes": "Điền kích thước, pivot và kết quả thực sau khi tạo tài sản."
+}

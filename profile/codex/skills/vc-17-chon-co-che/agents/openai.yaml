@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT17 · Chọn cơ chế tái sử dụng"
+  short_description: "So sánh quy tắc, prompt, skill, hook và agent"
+  default_prompt: "Dùng $vc-17-chon-co-che để chọn cách tái sử dụng công việc lặp lại này dựa trên tác nhân kích hoạt, quyền và đầu ra."

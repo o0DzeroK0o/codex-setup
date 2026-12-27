@@ -1,0 +1,156 @@
+{
+  "title": "Hoa giấy tám cánh",
+  "audio": "voice",
+  "character": "Lan",
+  "language": "Vietnamese",
+  "delivery": "warm, relaxed Southern Vietnamese voice, clear and gentle",
+  "dialogue": {
+    "1": "Từ tám miếng giấy nhỏ, mình gấp được gì nhỉ?",
+    "10": "Xong rồi, một bông hoa tám cánh!"
+  },
+  "person": "Lan, fictional 27-year-old Vietnamese woman, black hair in a high bun, tiny copper leaf hairpin, indigo cotton shirt #26395D",
+  "room": "Pale oak table, matte ivory wall #F6F1E7, soft daylight from the left",
+  "assembly": "Join the eight pointed folded bases to the ivory backing disc with glue dots in equal intervals. Cover the joints with one flat yellow paper disc. Keep the center flat and the petal edges straight.",
+  "materials": [
+    {
+      "name": "coral paper square #ED7558",
+      "count": 8,
+      "cm": [
+        5.6,
+        5.6
+      ],
+      "scale": "each side is about two thirds of a palm width"
+    },
+    {
+      "name": "ivory backing disc",
+      "count": 1,
+      "cm": [
+        2
+      ],
+      "scale": "one thumb wide"
+    },
+    {
+      "name": "flat yellow paper disc",
+      "count": 1,
+      "cm": [
+        2.4
+      ],
+      "scale": "slightly wider than the backing"
+    },
+    {
+      "name": "clear glue dot",
+      "count": 17,
+      "cm": [
+        0.45
+      ],
+      "scale": "quarter of a thumb width"
+    }
+  ],
+  "finished_size": "Each folded petal extends 4 cm from center to tip, about two finger joints. Full diameter 8 cm, one palm wide",
+  "sound": "dry paper rustling and soft finger taps",
+  "budget": null,
+  "unit_credits": null,
+  "extra_credits": null,
+  "shots": [
+    {
+      "view": "medium",
+      "start": "Both hands drawing a coral square from a stack of eight",
+      "actions": [
+        "separate the top square",
+        "align opposite corners",
+        "crease diagonally"
+      ],
+      "end": "One folded triangle and seven squares"
+    },
+    {
+      "view": "overhead",
+      "start": "A triangle in the left hand and seven unused squares",
+      "actions": [
+        "pinch its base",
+        "fold the sides evenly inwards",
+        "press along the central ridge"
+      ],
+      "end": "One pointed petal"
+    },
+    {
+      "view": "hands",
+      "start": "The first petal between two fingertips",
+      "actions": [
+        "turn the petal",
+        "pinch the narrow base",
+        "secure the base with one glue dot"
+      ],
+      "end": "One petal with its base fixed"
+    },
+    {
+      "view": "overhead",
+      "start": "Seven more matching petals prepared between shots, eight in total, separate on the mat",
+      "actions": [
+        "fan the eight petals apart",
+        "slide the backing disc into the center",
+        "line up the first two opposite it"
+      ],
+      "end": "Eight loose petals around one backing disc"
+    },
+    {
+      "view": "hands",
+      "start": "The backing disc between two opposite petals",
+      "actions": [
+        "peel two glue dots",
+        "press the first base at twelve o'clock",
+        "press the second at six"
+      ],
+      "end": "Two opposite petals fixed"
+    },
+    {
+      "view": "overhead",
+      "start": "Two fixed petals at twelve and six",
+      "actions": [
+        "position adhesive",
+        "attach one at three",
+        "attach one at nine"
+      ],
+      "end": "Four petals in a cross"
+    },
+    {
+      "view": "hands",
+      "start": "Four petals fixed and four loose",
+      "actions": [
+        "add one petal at the upper left",
+        "press its base",
+        "attach one in the lower right"
+      ],
+      "end": "Six fixed petals"
+    },
+    {
+      "view": "overhead",
+      "start": "Six fixed petals and two loose",
+      "actions": [
+        "add one petal in the lower left",
+        "press the base",
+        "fill the upper right gap"
+      ],
+      "end": "Eight petals fixed around an uncovered center"
+    },
+    {
+      "view": "hands",
+      "start": "Eight petals and a loose flat yellow disc",
+      "actions": [
+        "peel the last glue dot",
+        "press it behind the yellow disc",
+        "place the disc flat over the eight bases"
+      ],
+      "end": "Eight petals and a flat yellow center"
+    },
+    {
+      "view": "wide",
+      "start": "The complete flower resting flat, one finger steadying its center",
+      "actions": [
+        "release the press",
+        "align the outer points",
+        "slide the flower into the sunlight"
+      ],
+      "end": "One finished flat eight-petal flower with a flat yellow disc"
+    }
+  ]
+}

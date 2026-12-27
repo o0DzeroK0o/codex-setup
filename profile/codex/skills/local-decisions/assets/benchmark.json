@@ -1,0 +1,118 @@
+{
+  "calibration": [
+    [
+      "Sửa lỗi nút lưu không hoạt động.",
+      "bug"
+    ],
+    [
+      "The settings page crashes on open, please fix it.",
+      "bug"
+    ],
+    [
+      "Tải tệp PDF bị lỗi 500, sửa giúp.",
+      "bug"
+    ],
+    [
+      "Add support for dark mode.",
+      "feature"
+    ],
+    [
+      "Bổ sung chức năng nhập danh bạ.",
+      "feature"
+    ],
+    [
+      "Implement a new CSV export.",
+      "feature"
+    ],
+    [
+      "Viết hướng dẫn cài đặt bằng tiếng Việt.",
+      "docs"
+    ],
+    [
+      "Translate the manual to Spanish.",
+      "docs"
+    ],
+    [
+      "Giải thích cấu hình trong README.",
+      "docs"
+    ],
+    [
+      "Chào bạn!",
+      "other"
+    ],
+    [
+      "We can talk later.",
+      "other"
+    ],
+    [
+      "Mai trời có mưa không?",
+      "other"
+    ]
+  ],
+  "holdout": [
+    [
+      "Ứng dụng bị treo khi đóng cửa sổ, hãy sửa.",
+      "bug"
+    ],
+    [
+      "Stop the app from losing my edits on refresh.",
+      "bug"
+    ],
+    [
+      "Khắc phục tình trạng giỏ hàng tự nhân đôi.",
+      "bug"
+    ],
+    [
+      "Fix the incorrect tax calculation.",
+      "bug"
+    ],
+    [
+      "Tạo thêm nút tải hóa đơn.",
+      "feature"
+    ],
+    [
+      "Let customers filter orders by date.",
+      "feature"
+    ],
+    [
+      "Cho phép đăng nhập bằng mã QR.",
+      "feature"
+    ],
+    [
+      "Implement a calendar view.",
+      "feature"
+    ],
+    [
+      "Dịch tài liệu API sang tiếng Việt.",
+      "docs"
+    ],
+    [
+      "Write instructions for resetting a password.",
+      "docs"
+    ],
+    [
+      "Soạn hướng dẫn sử dụng cho người mới.",
+      "docs"
+    ],
+    [
+      "Document the configuration flags in the README.",
+      "docs"
+    ],
+    [
+      "Bạn khỏe không?",
+      "other"
+    ],
+    [
+      "Thanks, that is all.",
+      "other"
+    ],
+    [
+      "Để mai xem tiếp nhé.",
+      "other"
+    ],
+    [
+      "What time is it in London?",
+      "other"
+    ]
+  ]
+}

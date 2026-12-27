@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT07 · Chọn mã tham khảo"
+  short_description: "Chọn mẫu tương thích và chỉ rõ điểm phải đổi"
+  default_prompt: "Dùng $vc-07-chon-mau để đánh giá mã mẫu có phù hợp với thay đổi hiện tại hay không và chỉ ra phần cần điều chỉnh."

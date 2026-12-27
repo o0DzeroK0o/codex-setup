@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT27 · Nghiệm thu độc lập"
+  short_description: "Tách bên viết lời giải khỏi bên chấm kết quả"
+  default_prompt: "Dùng $vc-27-cham-doc-lap để chốt cách nghiệm thu độc lập cho thay đổi này và ghi rõ cách xử lý bất đồng."

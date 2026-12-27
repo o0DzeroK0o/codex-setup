@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT06 · Hướng dẫn dự án"
+  short_description: "Chuyển lệnh đã thử thành quy ước đúng phạm vi"
+  default_prompt: "Dùng $vc-06-huong-dan-du-an để đề xuất hướng dẫn dự án dựa trên các lệnh thực sự có thể kiểm tra trong kho mã này."

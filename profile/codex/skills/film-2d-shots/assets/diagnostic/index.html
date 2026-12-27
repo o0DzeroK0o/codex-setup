@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#f2efe7}canvas{display:block}</style><canvas id="c"></canvas>
+<script type="module">
+import {track,socketWorld,worldToScreen,transfer} from './motion.mjs';
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+window.DUR=3;
+window.render=t=>{
+  const w=canvas.width=innerWidth,h=canvas.height=innerHeight;
+  ctx.fillStyle='#f2efe7';ctx.fillRect(0,0,w,h);
+  const viewport={width:w,height:h};
+  const camera={x:track([{t:0,value:0,ease:'smooth'},{t:3,value:30}],t),y:0,zoom:w/500};
+  const posA={x:-95,y:0},posB={x:95,y:0};
+  const handA=time=>socketWorld({x:track([{t:0,value:35,ease:'smooth'},{t:1,value:95},{t:2,value:95},{t:3,value:35}],time),y:0},{position:posA});
+  const handB=time=>socketWorld({x:track([{t:0,value:-35,ease:'smooth'},{t:1,value:-95},{t:2,value:-95},{t:3,value:-35}],time),y:0},{position:posB});
+  const circle=(p,r,color)=>{p=worldToScreen(p,camera,viewport);ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,r*camera.zoom,0,Math.PI*2);ctx.fill();};
+  const line=(a,b,color)=>{a=worldToScreen(a,camera,viewport);b=worldToScreen(b,camera,viewport);ctx.strokeStyle=color;ctx.lineWidth=8*camera.zoom;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();};
+  // Neutral geometric diagnostic rigs, not either channel's mascot/style.
+  const a=handA(t),b=handB(t),prop=transfer(t,{start:1,end:2,from:handA,to:handB});
+  circle(posA,27,'#326c75');circle(posB,27,'#9b5252');
+  line(posA,a,'#326c75');line(posB,b,'#9b5252');
+  circle(a,10,'#15363d');circle(b,10,'#512626');
+  circle(prop,12,'#dcac39');
+  // Front fingers remain above the prop; back hands are below it.
+  circle({x:a.x-7,y:a.y+5},5,'#5aa0ac');circle({x:b.x+7,y:b.y+5},5,'#cb7d7d');
+  ctx.fillStyle='#203030';ctx.font=`${Math.round(w/35)}px sans-serif`;
+  ctx.fillText('Motion / contact / camera diagnostic',w*.06,h*.13);
+};
+window.render(0);window.READY=true;
+</script>

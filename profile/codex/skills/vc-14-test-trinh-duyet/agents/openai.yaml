@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT14 · Kiểm thử trình duyệt"
+  short_description: "Dựng kịch bản và sửa đúng nguyên nhân test giao diện"
+  default_prompt: "Dùng $vc-14-test-trinh-duyet để tạo và kiểm tra kịch bản trình duyệt cho luồng người dùng tôi mô tả."

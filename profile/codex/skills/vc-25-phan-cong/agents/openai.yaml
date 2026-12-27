@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT25 · Phân công agent"
+  short_description: "Phân tích phụ thuộc và chọn cách phối hợp agent"
+  default_prompt: "Dùng $vc-25-phan-cong để phân tích phụ thuộc của nhiệm vụ và đề xuất cách phân công cùng đầu ra từng vai trò."

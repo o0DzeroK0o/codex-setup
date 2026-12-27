@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT20 · Tác vụ theo lịch"
+  short_description: "Định nghĩa lịch chạy, khóa chống trùng và người duyệt"
+  default_prompt: "Dùng $vc-20-tac-vu-dinh-ky để lập tác vụ theo lịch hoặc sự kiện có cách đối soát lần chạy cũ, giới hạn thử lại và người duyệt."

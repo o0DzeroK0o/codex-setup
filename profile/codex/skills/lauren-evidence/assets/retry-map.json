@@ -1,0 +1,22 @@
+{
+  "feature": "retry",
+  "revision": "fixture-v1",
+  "sources": [
+    "skills/lauren-statecheck/scripts/replay_retry.py"
+  ],
+  "harness": [
+    "skills/lauren-statecheck/scripts/statecheck.py"
+  ],
+  "cases": [
+    {
+      "id": "safe",
+      "fixture": "skills/lauren-statecheck/assets/retry.json",
+      "expect": "skills/lauren-evidence/assets/safe.json"
+    },
+    {
+      "id": "blind",
+      "fixture": "skills/lauren-statecheck/assets/blind-retry.json",
+      "expect": "skills/lauren-evidence/assets/blind.json"
+    }
+  ]
+}

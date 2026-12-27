@@ -1,0 +1,78 @@
+{
+  "initial": {
+    "phase": "pending",
+    "copies": "zero"
+  },
+  "actions": {
+    "write_ok": {
+      "when": {
+        "phase": "pending"
+      },
+      "set": {
+        "phase": "done",
+        "copies": "one"
+      }
+    },
+    "lose_ack": {
+      "when": {
+        "phase": "pending"
+      },
+      "set": {
+        "phase": "unknown",
+        "copies": "one"
+      }
+    },
+    "read_back": {
+      "when": {
+        "phase": "unknown"
+      },
+      "set": {
+        "phase": "found"
+      }
+    },
+    "reuse": {
+      "when": {
+        "phase": "found"
+      },
+      "set": {
+        "phase": "done"
+      }
+    },
+    "blind_retry": {
+      "when": {
+        "phase": "unknown"
+      },
+      "set": {
+        "phase": "done",
+        "copies": "two"
+      }
+    }
+  },
+  "forbid": {
+    "duplicate": {
+      "copies": "two"
+    },
+    "false_success": {
+      "phase": "done",
+      "copies": "zero"
+    }
+  },
+  "require": {
+    "uncertain": {
+      "phase": "unknown"
+    },
+    "verified": {
+      "phase": "found",
+      "copies": "one"
+    },
+    "finished": {
+      "phase": "done",
+      "copies": "one"
+    }
+  },
+  "terminal": [
+    {
+      "phase": "done"
+    }
+  ]
+}

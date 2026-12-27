@@ -1,0 +1,12 @@
+{
+  "source_id": "sample-001",
+  "source_path_or_url": null,
+  "timecode_seconds": null,
+  "crop_xywh": null,
+  "original_size": null,
+  "usage": "study-only",
+  "observations": [],
+  "measurement_entry_fields": ["feature", "value", "unit", "method", "status", "uncertainty", "applies_to"],
+  "status": "unmeasured",
+  "notes": "Điền dữ liệu thật; mẫu trống không phải bằng chứng đã nghiên cứu."
+}

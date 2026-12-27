@@ -1,0 +1,4 @@
+interface:
+  display_name: "Phong cách 2D theo kênh"
+  short_description: "Đo mẫu và phát triển phong cách riêng từng kênh"
+  default_prompt: "Dùng $film-2d-style để phân tích mẫu và xây phong cách 2D riêng cho kênh của tôi."

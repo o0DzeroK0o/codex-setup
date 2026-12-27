@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "08",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Authorization to delegate, role and precise question": "",
+    "Allowed paths, immutable baseline and tool limits": "",
+    "Return format, completion criterion and planned integration check": ""
+  },
+  "steps": {
+    "Decide whether one session can answer the question more directly. If delegation lacks authorization, keep the work local and label any self-review accurately.": "",
+    "Prepare the worker brief with the question, revision, facts, limits, deliverable and stop condition. Remove the proposed answer when seeking independent judgment.": "",
+    "Assign exclusive ownership of any writable paths. Give a reviewer the requirement and artifact without the implementer’s conclusion. Record the worker and task identifiers.": "",
+    "Require references to relevant files, contrary evidence, unresolved issues and the narrowest next test. Inspect at least one decisive reference in the parent session.": "",
+    "Validate the result against the original acceptance criterion. Resolve contradictions before integration and record whether the additional work improved the decision.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "The delegated question, authorization and ownership are explicit and unchanged.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The handoff includes verifiable evidence and the parent independently checks a decisive claim.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "Any contradictory result is resolved or visibly blocked. The conclusion identifies what changed because of the additional review.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

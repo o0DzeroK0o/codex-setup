@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "14",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Fixed acceptance criteria, priority and decision owner": "",
+    "Candidate artifact, known-good control and deliberately flawed fixture": "",
+    "Independent evaluator arrangement, allowed evidence, revision limit and cost ceiling": ""
+  },
+  "steps": {
+    "Convert the task into separately observable criteria and identify which checks can run deterministically. Freeze human-owned decisions before evaluation.": "",
+    "Give the evaluator the contract and artifacts without the builder’s conclusion. Start with a correct control and a representative seeded fault in an isolated copy.": "",
+    "Require a result per criterion with evidence and a reproduction for each failure. Compare against the known control labels and investigate disagreements.": "",
+    "Return only verified findings for revision. Recheck the changed and neighboring criteria, stopping at the agreed revision limit or unresolved policy dispute.": "",
+    "Compare with a simpler single-review workflow on the same cases. Record additional defects, false alarms, human time and cost. Retain the evaluator only when the agreed thresholds are met.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "The contract is fixed and each criterion has a supported verdict or explicitly unresolved status.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The control outcomes and any false alarms or missed faults are recorded. A failed calibration cannot support adoption.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The recommendation compares like-for-like evidence, stays within the agreed limits and separates workflow quality from candidate acceptance.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

@@ -1,0 +1,46 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bài thử giỏ hàng • QT10–QT16</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f5f4;color:#132f3b;font:16px/1.55 "Segoe UI",sans-serif}main{width:min(750px,94%);margin:28px auto}small{font-weight:700;letter-spacing:.09em;color:#09645d}h1{font:700 34px Georgia,serif;margin:8px 0}h2{font-size:17px}section{background:white;border:1px solid #d6e4df;border-radius:15px;padding:20px;margin:16px 0}header,.row,nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}nav{justify-content:start}button,select,label{font:inherit;padding:8px 12px;background:#e2f2ee;color:#074d46;border:1px solid transparent;border-radius:8px;cursor:pointer}button:hover{border-color:teal}button:disabled{opacity:.55;cursor:not-allowed}button.add{background:#086159;color:white}.row{padding:12px 0;border-bottom:1px solid #e3e9e9}#badge{border-radius:12px;color:#fff;background:#132f3b;padding:8px 15px}strong{font-size:24px}#notice{color:#974220}code{white-space:pre-wrap;overflow-wrap:anywhere}p{margin:10px 0}summary{cursor:pointer}input{accent-color:teal}a{color:#086159}
+</style><main><small>AI AGENTS &nbsp; / &nbsp; PHÒNG THỰC HÀNH</small><h1>Giỏ hàng thử nghiệm</h1>
+<p>Chọn bản cần thử rồi thêm mặt hàng. Mỗi món có giá 10,05. Giới hạn 1.000 đơn vị cho từng loại A và B. Trang chỉ dùng dữ liệu thử trên máy và không đặt đơn thật.</p>
+<nav><label><input type="radio" name="mode" id="old" value="old"> Trước sửa</label><label><input type="radio" name="mode" id="fixed" value="fixed"> Sau sửa</label><button id="reset">Xóa dữ liệu thử</button></nav>
+<section><header><h2>Sản phẩm</h2><div id="badge">Số đơn vị &nbsp;<b id="count" aria-live="polite"></b></div></header>
+<nav><button class="add" id="addA">Thêm A</button><button class="add" id="addB">Thêm B</button></nav>
+<div id="rows"></div>
+<div class="row"><span>Tạm tính</span><b id="base"></b></div>
+<div class="row"><label for="voucher">Mã giảm giá</label><select id="voucher"><option value="">Không dùng mã</option><option value="OK15">OK15 · Giảm 15%</option><option value="OLD">OLD · Hết hạn</option></select></div>
+<p id="notice" role="status"></p><header><b>Phải trả</b><strong id="due"></strong></header></section>
+<section><details open><summary><b>Đối chiếu dữ liệu</b></summary><p id="storage"></p><code id="state"></code><p>Dữ liệu hiển thị theo đơn vị nhỏ nhất. Số 1005 tương ứng 10,05. Lần tải lại đọc giỏ từ bộ nhớ cục bộ của trình duyệt nếu khả dụng.</p></details></section>
+<section><h2>Hai ca thử độc lập</h2>
+<p><b>01 · Đếm hàng.</b> Xóa dữ liệu thử. Thêm A, A, B. Huy hiệu đúng lần lượt là 1, 2, 3. Tải lại vẫn là 3. Xóa dòng A còn 1.</p>
+<p><b>02 · Làm tròn.</b> Xóa dữ liệu thử. Thêm A và B, chọn OK15. Làm tròn lên một lần trên tổng cho 17,09. Mã OLD giữ 20,10 và phải có lý do từ chối. Giỏ trống phải bằng 0,00.</p>
+<p>Chọn lại chế độ để đối chiếu trên cùng dữ liệu. Nút xóa chỉ đặt lại hàng hóa và mã giảm giá của bài thử, giữ chế độ đang chọn.</p></section>
+</main>
+<script>
+const key='ai-sop-cart-example-v1', el=id=>document.getElementById(id), clean=()=>({A:0,B:0,code:'',mode:'old'});
+let s=clean(),canSave=true;
+try{const t=JSON.parse(localStorage.getItem(key));if(t&&[t.A,t.B].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1000)&&['','OLD','OK15'].includes(t.code)&&['old','fixed'].includes(t.mode))s=t}catch{canSave=false}
+const fmt=x=>(x/100).toFixed(2).replace('.',','),discount=x=>Math.floor((x*85+99)/100);
+function render(){
+const lines=['A','B'].filter(k=>s[k]>0),units=s.A+s.B,subtotal=units*1005,bad=s.mode==='old';
+const amount=s.code!=='OK15'?subtotal:bad?lines.reduce((v,k)=>v+discount(s[k]*1005),0):discount(subtotal);
+el(s.mode).checked=true;el('voucher').value=s.code;el('count').textContent=bad?lines.length:units;
+el('count').dataset.units=units;el('rows').replaceChildren();
+if(!units)el('rows').textContent='Giỏ đang trống.';
+for(const k of lines){const d=document.createElement('div'),b=document.createElement('button');d.className='row';d.textContent=k+' × '+s[k]+' = '+fmt(s[k]*1005);b.textContent='Xóa dòng '+k;b.onclick=()=>{s[k]=0;render()};d.append(b);el('rows').append(d)}
+el('base').textContent=fmt(subtotal);el('due').textContent=fmt(amount);const notices=s.code==='OLD'?['Mã đã hết hạn. Giá được giữ nguyên.']:[];
+for(const k of ['A','B']){
+  const full=s[k]>=1000;
+  el('add'+k).disabled=full;
+  if(full)notices.push('Đã đủ 1.000 đơn vị '+k+'.');
+}
+el('notice').textContent=notices.join(' ');
+try{if(canSave)localStorage.setItem(key,JSON.stringify(s))}catch{canSave=false}
+el('storage').textContent=canSave?'Đã lưu giỏ thử trên trình duyệt này.':'Không thể lưu cục bộ. Chưa thể kiểm tra sau khi tải lại.';
+el('state').textContent=JSON.stringify({A:s.A,B:s.B,lineCount:lines.length,unitCount:units,subtotal,amount},null,2);
+}
+for(const k of ['A','B'])el('add'+k).onclick=()=>{if(s[k]<1000)s[k]++;render()};
+for(const k of ['old','fixed'])el(k).onchange=()=>{s.mode=k;render()};
+el('voucher').onchange=e=>{s.code=e.target.value;render()};
+el('reset').onclick=()=>{s={...clean(),mode:s.mode};render()};render();
+</script></html>

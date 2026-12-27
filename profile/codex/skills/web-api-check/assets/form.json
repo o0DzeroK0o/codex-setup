@@ -1,0 +1,34 @@
+{
+  "url": "http://127.0.0.1:8000/",
+  "browser": "both",
+  "steps": [
+    {
+      "op": "value",
+      "label": "Name",
+      "value": ""
+    },
+    {
+      "op": "fill",
+      "label": "Name",
+      "value": "Linh"
+    },
+    {
+      "op": "click",
+      "role": "button",
+      "name": "Save"
+    },
+    {
+      "op": "text",
+      "role": "status",
+      "value": "Saved Linh"
+    },
+    {
+      "op": "reload"
+    },
+    {
+      "op": "value",
+      "label": "Name",
+      "value": "Linh"
+    }
+  ]
+}

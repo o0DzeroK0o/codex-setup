@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT28 · Tiến độ nhiều phiên"
+  short_description: "Theo dõi chặng, bằng chứng và việc sẵn sàng tiếp theo"
+  default_prompt: "Dùng $vc-28-tien-do để đối chiếu từng chặng với bằng chứng hiện có và xác định phần việc đủ điều kiện tiếp tục."

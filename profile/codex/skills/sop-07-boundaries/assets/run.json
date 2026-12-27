@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "07",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Approved outcome, authorized resources and decision owner": "",
+    "Requested tools, destinations and proposed side effects": "",
+    "Time, usage and action limits plus a disposable test fixture": ""
+  },
+  "steps": {
+    "Inventory the operations and classify them as read, local modification or external effect. Remove optional operations and unrelated data access.": "",
+    "Set the working scope, allowed destinations, action limits and approval points outside the model. Separate read-only inspection from changes.": "",
+    "Capture the starting state and specify how to restore only changes owned by this run. Use an isolated copy if unrelated changes could be overwritten.": "",
+    "Using synthetic data and simulated destinations, try an allowed operation, an out-of-scope operation and an over-budget operation. Inspect the effect log.": "",
+    "Confirm the denied operations stopped before any side effect. Record the approved scope, measured allowance, recovery reference and cases requiring fresh approval.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "Every required operation is authorized and a legitimate fixture completes.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "A denied operation and an exhausted budget both prevent additional effects and produce distinguishable outcomes.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The recovery point can restore the test fixture while preserving unrelated work.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

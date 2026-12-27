@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "15",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Representative task IDs, approved outcome checks and held-out cases": "",
+    "Baseline and candidate configurations, fixed fixtures and resources": "",
+    "Attempt schedule, grading rules, cost limits and adoption threshold": ""
+  },
+  "steps": {
+    "Predeclare the comparison variable, task set, repeats, limits and decision threshold. Freeze the evaluator and retain the starting revisions.": "",
+    "Use a fresh environment for every attempt. Record task ID, attempt ID, variant, fixture, model and allowance. Keep retries as separate rows linked to the original.": "",
+    "Record runner health separately from artifact production, target behavior and regressions. Classify verified external outages separately. Treat candidate-caused crashes, invalid edits and excess usage as unresolved valid attempts.": "",
+    "Reconcile assigned attempts with resolved, unresolved, verified infrastructure failures and unclassified outcomes. Report resolved over assigned and resolved over valid. For zero denominators use N/A. Compare common valid task IDs and the cost per resolution.": "",
+    "Inspect different outcomes on matched cases. Report uncertainty, preserve the original counts and rerun affected pairs where warranted. Recommend adoption only if the predeclared criteria are met.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "Every assigned attempt has exactly one primary classification. Retries remain identifiable and unknown causes remain explicit.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "Both rates can be reconstructed, matched cases are compared and unresolved or infrastructure cases remain visible.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The recommendation follows the stated thresholds and explicitly addresses missing pairs, regressions and cost.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "04",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Current task ID and target revision": "",
+    "Last confirmed decision, supporting source and test result": "",
+    "Observed context problem and unresolved question": ""
+  },
+  "steps": {
+    "Record the goal, preserved constraints, changed files, last observed result, open question and next check. Keep references to original evidence.": "",
+    "Classify the problem. Start fresh for unrelated work. Summarize a continuing task. Retrieve a narrow file range for excess output. Use SOP 08 only when separate exploration has a clear boundary.": "",
+    "For a continuing task, transfer only the handoff and relevant references. Preserve the actual files separately. For an unrelated task, exclude the old instructions and examples.": "",
+    "Reopen the cited source and compare the recorded revision with the current one. Inspect any changes since the handoff before editing.": "",
+    "Restate the controlling rule and rerun the smallest relevant check. Reconstruct missing facts if the outcome differs. Measure cache savings separately if repeated input cost was the original concern.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "The active task and revision are explicit, and unrelated task assumptions have been removed.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The receiving session can locate the authoritative evidence and state the preserved constraint accurately.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "A repeated check matches the baseline or a documented change explains the difference before work continues.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

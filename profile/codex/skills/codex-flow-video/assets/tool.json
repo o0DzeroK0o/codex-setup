@@ -1,0 +1,19 @@
+{
+  "name": "Ba góc của món đồ",
+  "goal": "Giúp chủ shop duyệt ba cách quay cùng một món đồ thủ công.",
+  "inputs": ["Một ảnh sản phẩm bắt buộc", "Tối đa ba thông tin đã kiểm chứng", "Tỉ lệ khung", "Bật hoặc tắt lời Việt"],
+  "steps": [
+    "Nhận diện màu, hình dáng, tỉ lệ và các chi tiết được phép tả.",
+    "Viết S01 toàn cảnh, S02 cận bề mặt, S03 thao tác tay. Gắn cùng hồ sơ vật thể ở cả ba cảnh.",
+    "Khi bật lời, mỗi cảnh có tối đa một người nói. Cho sửa và tạo lại riêng hàng được chọn."
+  ],
+  "output": "Bảng ba hàng, mỗi hàng gồm ID, ảnh gắn, trạng thái đầu và cuối, prompt một dòng và lời Việt nếu bật.",
+  "limits": ["Thiếu ảnh thì báo tại ô ảnh và giữ nguyên các ô khác.", "Không thêm giá, công dụng hoặc nhãn."],
+  "keep": ["Đúng màu vật thể và đường viền trong ảnh", "Giữ nguyên văn lời Việt", "Không đổi hai hàng còn lại khi sửa một hàng"],
+  "tests": [
+    {"input": "Ảnh hoa giấy cam, khung dọc, tắt lời", "expect": "Ba mã khác nhau, cùng màu giấy cam, không lời thoại."},
+    {"input": "Xóa ảnh, giữ các trường khác", "expect": "Báo thiếu ảnh, không mất các ô còn lại."},
+    {"input": "Khôi phục ảnh, bật lời và nhập “Nếp gấp ở đây.”", "expect": "Giữ nguyên dấu và câu, chỉ một người phát âm."},
+    {"input": "Đổi góc máy S02", "expect": "S01 và S03 giống phiên bản đã duyệt."}
+  ]
+}

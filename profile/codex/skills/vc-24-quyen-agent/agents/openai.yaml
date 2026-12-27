@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT24 · Quyền và giới hạn agent"
+  short_description: "Kiểm tra quyền thực thi và giới hạn ngân sách"
+  default_prompt: "Dùng $vc-24-quyen-agent để xác định quyền tối thiểu, điều kiện dừng và các phép thử giới hạn trong môi trường được giao."

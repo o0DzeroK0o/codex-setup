@@ -1,0 +1,4 @@
+interface:
+  display_name: "Đạo diễn Google Flow"
+  short_description: "Dựng DIY từ mô hình và 10 khung đầu đến phim dọc có âm thanh"
+  default_prompt: "Dùng $codex-flow-video làm một tập DIY trên Google Flow. Cho tôi xem mô hình, bảng vật liệu, ba nhân vật và lựa chọn âm thanh trước."

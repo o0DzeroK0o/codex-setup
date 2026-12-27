@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 16 · Trace regression cases"
+  short_description: "Turn an agent failure trace into a repeatable test"
+  default_prompt: "Use $sop-16-trace to find the first causal divergence in this trace and test a correction on the original, control and held-out cases."
+
+policy:
+  allow_implicit_invocation: true

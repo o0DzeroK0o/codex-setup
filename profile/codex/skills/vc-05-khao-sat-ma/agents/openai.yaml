@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT05 · Khảo sát luồng mã"
+  short_description: "Truy vết từ thao tác người dùng đến nơi xử lý"
+  default_prompt: "Dùng $vc-05-khao-sat-ma để khảo sát đường đi từ thao tác được mô tả tới nơi xử lý, dẫn tệp và nêu chỗ cần kiểm tra trước khi sửa."

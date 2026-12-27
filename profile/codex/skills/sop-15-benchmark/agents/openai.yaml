@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 15 · Agent benchmarking"
+  short_description: "Compare matched runs and reconcile all attempt counts"
+  default_prompt: "Use $sop-15-benchmark to compare these runs on matched tasks and report valid-only and assigned-attempt resolution rates."
+
+policy:
+  allow_implicit_invocation: true

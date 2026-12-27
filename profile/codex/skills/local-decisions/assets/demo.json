@@ -1,0 +1,14 @@
+{
+  "question": "Which kind of work is the user asking for?",
+  "labels": {
+    "bug": "Fix a defect, unexpected behavior, error or crash.",
+    "feature": "Implement new functionality or add an option.",
+    "docs": "Write, translate or explain documentation.",
+    "other": "Unrelated, ambiguous or insufficient information."
+  },
+  "texts": [
+    "Sửa lỗi ứng dụng bị treo khi mở ảnh.",
+    "Add a new button to export the current page to PDF.",
+    "Chào bạn!"
+  ]
+}

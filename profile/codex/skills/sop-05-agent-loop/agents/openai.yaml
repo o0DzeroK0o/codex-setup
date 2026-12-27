@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 05 · Bounded execution"
+  short_description: "Run an agent loop with explicit progress and stop rules"
+  default_prompt: "Use $sop-05-agent-loop to trace this tool loop, enforce its authorized limits and identify the first nonproductive retry."
+
+policy:
+  allow_implicit_invocation: true

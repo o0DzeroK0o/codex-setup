@@ -1,0 +1,4 @@
+interface:
+  display_name: "Xưởng phim 2D"
+  short_description: "Làm phim 2D theo kênh cùng Lemo-Opuscar"
+  default_prompt: "Dùng $film-2d để làm phim 2D theo hồ sơ kênh của tôi, kết hợp Lemo-Opuscar và lưu bài học sau khi kiểm chứng."

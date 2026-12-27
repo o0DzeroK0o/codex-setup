@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "01",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Request and affected user journey": "",
+    "Authoritative specification or named decision owner": "",
+    "Representative input and behavior that must stay unchanged": ""
+  },
+  "steps": {
+    "Write the actor, starting state, action and visible result. List every unresolved choice that can change that result.": "",
+    "Find the controlling requirement and record its version or decision reference. Separate agreed rules from assumptions.": "",
+    "Construct one input on which the competing rules disagree. Calculate each outcome independently of the current implementation.": "",
+    "Ask the decision owner only about unresolved differences. Record the selected outcome, an edge case and one unchanged control.": "",
+    "Write each approved case as Given / When / Then. Give each a stable ID and identify where to observe it. Pass these cases to SOP 11.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "The chosen rule cites a decision or specification that applies to this request.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "At least one case rejects the competing interpretation and a separate control preserves existing behavior.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "Every case has a measurable expected result and an observation point. No consequential choice remains implicit.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT23 · Tích hợp MCP"
+  short_description: "Chọn tool, resource và prompt theo bên kích hoạt"
+  default_prompt: "Dùng $vc-23-mcp để phân chia trách nhiệm giữa tool, resource, prompt và ứng dụng trong tích hợp MCP này."

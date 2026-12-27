@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT32 · Đo hiệu quả agent"
+  short_description: "So kết quả lặp, độ ổn định, chi phí và chất lượng"
+  default_prompt: "Dùng $vc-32-danh-gia để so sánh các cấu hình từ nhật ký đã cung cấp và kiểm tra điều kiện bắt buộc trước khi kết luận."

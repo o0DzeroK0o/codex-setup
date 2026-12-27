@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "09",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Approved work units, owners and baseline revision": "",
+    "Shared interfaces, isolated work areas, test data and service endpoints": "",
+    "Merge order, recovery point and combined acceptance suite": ""
+  },
+  "steps": {
+    "List every shared dependency, including schemas, queues, generated files and ports. Sequence tasks that require an unsettled shared contract.": "",
+    "Use the project’s approved isolated checkouts or worktrees. Assign a test data namespace and distinct service ports to each worker. Capture the common baseline.": "",
+    "Write a synthetic marker in each test environment and check that other workers cannot observe it. Verify the active endpoints before concurrent execution.": "",
+    "Run each unit’s acceptance checks. Inspect each diff against the common baseline, then combine changes in the stated order on an authorized integration copy.": "",
+    "Rebuild and rerun the combined journey. Preserve individual and combined results. Resolve an interaction failure in the integration copy before promoting or removing work areas.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "Marker and endpoint checks demonstrate data and service isolation.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "Each unit passes its own checks and the combined revision contains all intended changes without unrelated edits.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "At least one check crosses the changed boundaries and passes on the combined revision.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

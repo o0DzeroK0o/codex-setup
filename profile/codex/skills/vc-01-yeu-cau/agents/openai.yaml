@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT01 · Viết phiếu yêu cầu"
+  short_description: "Từ ý tưởng đến hai ca nghiệm thu có thể quan sát"
+  default_prompt: "Dùng $vc-01-yeu-cau để viết phiếu yêu cầu từ vấn đề hiện tại, kèm ví dụ đúng, sai và phạm vi cần giữ."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nhân vật và thế giới 2D"
+  short_description: "Tạo nhân vật, bối cảnh và vật thể đồng bộ"
+  default_prompt: "Dùng $film-2d-assets để tạo bộ tài sản nhất quán và kiểm tra tương tác cho phim 2D này."

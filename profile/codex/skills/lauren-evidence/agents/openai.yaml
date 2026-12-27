@@ -1,0 +1,4 @@
+interface:
+  display_name: "Đối chiếu bằng chứng"
+  short_description: "Kiểm thử lại khi mã hoặc dữ liệu đã thay đổi"
+  default_prompt: "Dùng $lauren-evidence để kiểm tra biên bản còn khớp bản mã và đủ ca đối chứng hay không."

@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "05",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Target behavior and independent acceptance checks": "",
+    "Permitted tools, working scope and recovery point": "",
+    "Run limits, escalation owner and stop conditions": ""
+  },
+  "steps": {
+    "Capture initial state and run the smallest relevant probe. Define what observation would count as progress or completion.": "",
+    "Choose the next operation. Record the hypothesis and predicted result. Check permission, time and remaining allowance before executing.": "",
+    "Execute one scoped operation. Capture its arguments with sensitive values removed, status and bounded output. Retain the full evidence by reference if needed.": "",
+    "Compare expected and observed state. On failure, identify a changed input, hypothesis or environment before retrying. If none is available, stop.": "",
+    "Repeat only while authorized and within limits. On apparent success, run the independent outcome check. Report changed state and terminal reason even if the run stopped early.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "Each operation follows an observation, respects the approved scope and stays within the resource limit.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "Every retry has a recorded reason and changed condition. Repeated unproductive actions have stopped.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The requested result passes its independent check and preserved behavior remains intact. Exhaustion can never count as task success.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

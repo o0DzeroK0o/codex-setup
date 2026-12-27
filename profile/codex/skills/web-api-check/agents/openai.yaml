@@ -1,0 +1,6 @@
+interface:
+  display_name: "Kiểm thử Web và API"
+  short_description: "Thử luồng thật với Playwright, Chrome, Edge và HTTP"
+  default_prompt: "Dùng $web-api-check kiểm tra luồng thử trên Chrome, Edge và đối chiếu API với dữ liệu mẫu."
+policy:
+  allow_implicit_invocation: true

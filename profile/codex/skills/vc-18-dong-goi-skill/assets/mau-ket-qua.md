@@ -1,0 +1,19 @@
+# QT18 · Đóng gói quy trình
+
+**Dự án và phạm vi**  …
+
+**Phiên bản hoặc thời điểm đối chiếu**  …
+
+## Đóng gói quy trình đã thử và kiểm tra nhận diện
+
+| Yêu cầu thử | Kỳ vọng kích hoạt | Tài nguyên | Dấu vết thực thi | Đầu ra | Kết luận |
+| --- | --- | --- | --- | --- | --- |
+| … | … | … | … | … | … |
+
+## Căn cứ và quyết định
+
+- Bằng chứng có thể kiểm tra lại — …
+- Điều kiện còn thiếu hoặc chưa xác nhận — …
+- Kết luận và hành động tiếp theo — …
+
+**Khi cập nhật**  Mã nguồn, Skill đích, điểm khác biệt, ca thử lại, kết quả nhập trùng và trạng thái cài — …

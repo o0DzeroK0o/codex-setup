@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "03",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Target path and baseline revision": "",
+    "Applicable project instructions and task constraints": "",
+    "Candidate precedent, package manifest and relevant CI configuration": ""
+  },
+  "steps": {
+    "Read the applicable guidance from the project root to the target directory. Record its scope and identify anything that conflicts with the assignment.": "",
+    "Locate the relevant entry point and one current caller. Compare the proposed precedent with both current code and the target package configuration.": "",
+    "Find the supported build, test or lint command in the project. Record its working directory, prerequisites and any side effects.": "",
+    "Run the smallest authorized check and verify that it exercised the intended package and selected cases. Capture the outcome, including existing failures.": "",
+    "Produce a short map of confirmed constraints, links, commands and exceptions. Edit persistent project instructions only if the task expressly includes that change.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "Each retained rule has a source path and scope. Volatile facts identify the revision checked.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The chosen precedent fits the current caller, or the map explains why it was rejected.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The baseline check reaches the intended package and reports the selected case count or equivalent evidence.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

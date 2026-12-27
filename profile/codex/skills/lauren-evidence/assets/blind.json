@@ -1,0 +1,22 @@
+{
+  "exit": 1,
+  "fields": {
+    "scope": "finite_model",
+    "complete": true,
+    "states": 5,
+    "transitions": 5,
+    "runtime_verified": false,
+    "violations": {
+      "duplicate": {
+        "actions": [
+          "lose_ack",
+          "blind_retry"
+        ],
+        "state": {
+          "phase": "done",
+          "copies": "two"
+        }
+      }
+    }
+  }
+}

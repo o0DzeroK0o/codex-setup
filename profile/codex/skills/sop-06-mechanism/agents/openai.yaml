@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 06 · Skills, sources and triggers"
+  short_description: "Verify new Skill sources or test a recurring action"
+  default_prompt: "Use $sop-06-mechanism to select a mechanism for this recurring task and test its trigger, non-trigger and failure path."
+
+policy:
+  allow_implicit_invocation: true

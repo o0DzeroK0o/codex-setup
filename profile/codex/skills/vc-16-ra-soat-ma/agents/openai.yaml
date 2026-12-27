@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT16 · Rà soát và nghiệm thu mã"
+  short_description: "Đánh giá bản sửa theo tác động và bằng chứng"
+  default_prompt: "Dùng $vc-16-ra-soat-ma để rà soát phần mã thay đổi, báo lỗi có thể tái hiện và kết luận theo từng tiêu chí nghiệm thu."

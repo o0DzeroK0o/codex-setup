@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 13 · Change review"
+  short_description: "Trace the impact of a patch through real callers"
+  default_prompt: "Use $sop-13-review to review the actual diff through its callers and report reproducible defects and a disposition."
+
+policy:
+  allow_implicit_invocation: true

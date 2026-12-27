@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT18 · Đóng gói quy trình"
+  short_description: "Đóng gói Skill và cập nhật từ kiến thức đã kiểm chứng"
+  default_prompt: "Dùng $vc-18-dong-goi-skill để kiểm chứng nguồn mới, lọc ý trùng, cập nhật Skill phù hợp và thử lại. Báo cả các ý chưa đủ căn cứ."

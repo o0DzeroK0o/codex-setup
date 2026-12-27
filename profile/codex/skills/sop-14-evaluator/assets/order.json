@@ -1,0 +1,24 @@
+{
+  "salt": "synthetic-example-20261225-v1",
+  "criteria": "Chọn câu giúp người nhận biết thao tác đã được ghi hay còn phải kiểm tra. Chọn hòa khi hai câu hữu ích như nhau.",
+  "pairs": [
+    {
+      "id": "receipt",
+      "question": "Lệnh có thể đã ghi rồi, nên làm gì?",
+      "baseline": "Kiểm tra trạng thái.",
+      "candidate": "Tra mã tác vụ. Nếu bản ghi khớp, dùng lại bản đó. Nếu chưa rõ, khoan gửi lại."
+    },
+    {
+      "id": "limits",
+      "question": "Đã chứng minh ứng dụng đúng chưa?",
+      "baseline": "Mô hình đạt. Luồng thật chưa thử.",
+      "candidate": "Mọi thứ ổn."
+    },
+    {
+      "id": "identical",
+      "question": "Có được gửi lại ngay không?",
+      "baseline": "Khoan gửi lại.",
+      "candidate": "Khoan gửi lại."
+    }
+  ]
+}

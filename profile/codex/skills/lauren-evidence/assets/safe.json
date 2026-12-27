@@ -1,0 +1,11 @@
+{
+  "exit": 0,
+  "fields": {
+    "scope": "finite_model",
+    "complete": true,
+    "states": 4,
+    "transitions": 4,
+    "violations": {},
+    "runtime_verified": false
+  }
+}

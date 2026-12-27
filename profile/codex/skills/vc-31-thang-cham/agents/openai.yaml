@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT31 · Thiết kế thang chấm"
+  short_description: "Tách tiêu chí bắt buộc và điểm đánh giá định tính"
+  default_prompt: "Dùng $vc-31-thang-cham để xây thang chấm có mốc quan sát cụ thể và tách riêng tiêu chí bắt buộc."

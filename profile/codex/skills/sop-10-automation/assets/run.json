@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "10",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Authorized trigger type, event identity and input revision": "",
+    "Source of truth, desired state and permitted outputs": "",
+    "Dry-run destination, reviewer, retry limits and disable procedure": ""
+  },
+  "steps": {
+    "Define the event identity, current-state lookup, allowed output count and conditions for no action. Apply SOP 07 before allowing writes.": "",
+    "Build a dry-run fixture for changed, unchanged and unavailable inputs. Define how duplicate deliveries will be recognized and how completion will be recorded.": "",
+    "Execute the changed fixture against a test destination. Capture the proposed output and compare it with the source revision.": "",
+    "Replay the same event. Run the unchanged and unavailable cases. Simulate interruption after a write and check whether a retry discovers the existing output.": "",
+    "Review the complete effect log and recovery instructions. Report whether the workflow is ready for an authorized rollout. Leave live scheduling and publication disabled unless expressly requested.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "The changed fixture produces the permitted artifact from the correct source revision.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "Replaying the event or retrying after interruption creates no duplicate effect. Matching state produces an explicit no-op.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "An inaccessible source produces a visible error without a write. A named owner can disable the workflow.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

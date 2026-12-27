@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 08 · Agent handoffs"
+  short_description: "Scope and verify an independent worker assignment"
+  default_prompt: "Use $sop-08-handoff to prepare a scoped worker brief and define how the parent will verify the handoff."
+
+policy:
+  allow_implicit_invocation: true

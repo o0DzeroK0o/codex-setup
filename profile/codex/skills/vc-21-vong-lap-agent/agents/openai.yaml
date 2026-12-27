@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT21 · Vòng lặp agent"
+  short_description: "Thiết kế vòng gọi công cụ và kiểm tra điểm dừng"
+  default_prompt: "Dùng $vc-21-vong-lap-agent để thiết kế vòng lặp gọi công cụ cho nhiệm vụ hiện tại, nêu cách quản lý hạn mức và kiểm chứng kết quả."

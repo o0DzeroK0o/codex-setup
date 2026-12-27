@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT15 · Đối chiếu dữ liệu lưu"
+  short_description: "So màn hình, trạng thái ứng dụng và dữ liệu đọc lại"
+  default_prompt: "Dùng $vc-15-doi-chieu-du-lieu để đối chiếu dữ liệu hiển thị, dữ liệu ứng dụng và kết quả sau khi mở lại cùng đối tượng."

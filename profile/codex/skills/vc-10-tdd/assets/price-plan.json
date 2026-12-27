@@ -1,0 +1,30 @@
+{
+  "cases": [
+    {
+      "id": "price",
+      "input": {
+        "list_price": 50,
+        "discount": 8
+      },
+      "before": {
+        "value": 41
+      },
+      "after": {
+        "value": 42
+      }
+    },
+    {
+      "id": "no_discount",
+      "input": {
+        "list_price": 50,
+        "discount": 0
+      },
+      "before": {
+        "value": 50
+      },
+      "after": {
+        "value": 50
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "13",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Base and candidate revisions, diff and applicable review rules": "",
+    "Approved outcomes, caller map and recent check results": "",
+    "Review scope, known risks and independent reviewer access if required": ""
+  },
+  "steps": {
+    "Read the requirement before the author’s explanation. Inspect the actual diff, affected tests and any configuration or data changes.": "",
+    "Follow each changed interface to a real caller. Identify a failure scenario, an important control and any changed defaults or error paths.": "",
+    "Reproduce suspected defects against the candidate and compare with the base. Record the trigger, path or symbol, expected result, observed outcome and impact.": "",
+    "Inspect modified test expectations and skipped cases. Separate substantiated defects from open questions. Request the specific correction or missing evidence.": "",
+    "For a corrected candidate, rerun the original reproducer and caller checks. Issue a disposition of ACCEPT, CHANGES_REQUIRED or BLOCKED with supporting evidence.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "Each changed interface has a traced consumer or documented evidence that it has none.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "Each defect has a reproducible observation or directly verifiable code path. Speculation is labeled separately.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The disposition follows the evidence. ACCEPT requires all mandatory checks and no unresolved blocking finding.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

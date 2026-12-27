@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 09 · Parallel integration"
+  short_description: "Isolate concurrent changes and check the combined result"
+  default_prompt: "Use $sop-09-parallel to map shared state, test isolation and verify the combined change across its real interface."
+
+policy:
+  allow_implicit_invocation: true

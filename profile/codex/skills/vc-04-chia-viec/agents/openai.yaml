@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT04 · Chia theo hành vi"
+  short_description: "Tách tính năng thành phần việc chạy thử được"
+  default_prompt: "Dùng $vc-04-chia-viec để chia tính năng thành các phần thực hiện được, mỗi phần có một phép thử độc lập."

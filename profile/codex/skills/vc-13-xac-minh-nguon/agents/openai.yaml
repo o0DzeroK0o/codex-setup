@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT13 · Xác minh nguồn trả lời"
+  short_description: "Kiểm chứng phát biểu, nguồn và đường truy xuất"
+  default_prompt: "Dùng $vc-13-xac-minh-nguon để kiểm tra từng phát biểu với nguồn có thể truy cập và ghi rõ điều nào còn thiếu bằng chứng."

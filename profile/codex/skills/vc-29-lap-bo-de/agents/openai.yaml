@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT29 · Bộ đề từ lỗi cũ"
+  short_description: "Chuyển lỗi đã xử lý thành bài đánh giá tái lập"
+  default_prompt: "Dùng $vc-29-lap-bo-de để xây bộ đề đánh giá từ lỗi đã sửa trong dự án, giữ đáp án riêng khỏi đề giao cho agent."

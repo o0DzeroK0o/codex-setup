@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 14 · Independent evaluation"
+  short_description: "Calibrate an evaluator with correct and flawed controls"
+  default_prompt: "Use $sop-14-evaluator to test the evaluator on correct and flawed controls and compare it to the simpler review workflow."
+
+policy:
+  allow_implicit_invocation: true

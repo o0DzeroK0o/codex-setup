@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT12 · Mốc phục hồi"
+  short_description: "Tách bản sửa và kiểm tra đường phục hồi an toàn"
+  default_prompt: "Dùng $vc-12-moc-phuc-hoi để lập mốc phục hồi cho thay đổi hiện tại và xác định phần nào sẽ không được khôi phục."

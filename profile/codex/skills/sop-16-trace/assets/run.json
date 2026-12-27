@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "16",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Redacted trace, observed failure and authoritative expected result": "",
+    "Reproducible starting state, tool outcomes and relevant versions": "",
+    "Passing control, held-out variation and objective check or independently labeled rubric": ""
+  },
+  "steps": {
+    "Read events in order. Identify the earliest unsupported decision or missing observation and the later symptom it may explain. Record at least one competing explanation.": "",
+    "Create a minimal fixture that reproduces the symptom. Change one factor at a time to test causality. Keep a nearby passing control.": "",
+    "Define an executable outcome check when possible. If judgment is unavoidable, specify the rubric, obtain independent labels and investigate disagreements. Assert a tool call only when use of that tool is part of the requirement.": "",
+    "Change the smallest relevant instruction, tool response, code path or guard. Replay the original, the control and the reserved variation without changing the expected answers.": "",
+    "Record the result for each case, preserve the regression fixture and note residual uncertainty. Retain an inconclusive case for investigation rather than treating an unexplained pass as proof.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "The original failure reproduces and an intervention distinguishes the leading explanation from a plausible alternative.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The corrected workflow passes the original and control cases with independently established expectations.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "A previously unseen variation is evaluated separately. Remaining errors or rubric disagreements are disclosed before any generalization.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

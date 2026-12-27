@@ -1,0 +1,19 @@
+# QT32 · Đo hiệu quả agent
+
+**Dự án và phạm vi**  …
+
+**Phiên bản hoặc thời điểm đối chiếu**  …
+
+## So kết quả lặp, độ ổn định, chi phí và chất lượng
+
+| Cấu hình | Bài bắt buộc | Lượt đạt | Bài ổn định | Phí mỗi lượt đạt | Độ chính xác | Phát hiện lỗi | Quyết định |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| … | … | … | … | … | … | … | … |
+
+## Căn cứ và quyết định
+
+- Bằng chứng có thể kiểm tra lại — …
+- Điều kiện còn thiếu hoặc chưa xác nhận — …
+- Kết luận và hành động tiếp theo — …
+
+**Kiểm tra trần**  Tổng phí gốc, số lượt đạt, trần, kết quả so sánh trước làm tròn và bài bắt buộc chưa đạt — …

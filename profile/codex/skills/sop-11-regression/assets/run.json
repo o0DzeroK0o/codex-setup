@@ -1,0 +1,38 @@
+{
+  "version": "1.0",
+  "sop": "11",
+  "task": "",
+  "scope_and_authority": "",
+  "baseline": "",
+  "inputs": {
+    "Approved cases and unchanged control from SOP 01 or an equivalent specification": "",
+    "Baseline revision, project test command and isolated fixture": "",
+    "Allowed change scope and affected neighboring checks": ""
+  },
+  "steps": {
+    "Classify the task. For a bug, reproduce the reported symptom. For new behavior, write a check from the approved example. For a refactor, capture existing behavior before modifying anything.": "",
+    "Run the focused baseline. For a bug or new behavior, verify failure for the expected reason. For a refactor, confirm the characterization checks pass. Record selected and skipped counts.": "",
+    "Implement the smallest in-scope change and rerun the same case without changing its expected output. If discovery changes the requirement, return to SOP 01.": "",
+    "Run the control case and neighboring suite. For behavior exposed through a browser, API or file, inspect that actual output. Refactor only with the checks passing.": "",
+    "Review before/after diffs of code and tests. Record the baseline, candidate, executed checks, residual limits and recovery reference. Route the change to SOP 13.": ""
+  },
+  "output": "",
+  "disposition": "",
+  "limitations": "",
+  "next_action": "",
+  "blocker": "",
+  "checks": {
+    "The baseline demonstrates the intended failure or the approved behavior being preserved. Setup errors and unexecuted tests do not qualify.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "The candidate passes the required behavior and control with the original approved expectations.": {
+      "result": "PENDING",
+      "evidence": ""
+    },
+    "Affected regression checks pass. The test diff introduces no unexplained skips, weaker assertions or changed fixtures.": {
+      "result": "PENDING",
+      "evidence": ""
+    }
+  }
+}

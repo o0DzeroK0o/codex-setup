@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 01 · Acceptance rules"
+  short_description: "Resolve conflicting requirements with acceptance cases"
+  default_prompt: "Use $sop-01-acceptance to turn the ambiguous requirement into a decision record and distinguishing acceptance cases."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 12 · Browser verification"
+  short_description: "Diagnose UI failures and audit browser test repairs"
+  default_prompt: "Use $sop-12-browser to repeat this browser flow with the original input, verify the target element and compare assertions and persistence."
+
+policy:
+  allow_implicit_invocation: true

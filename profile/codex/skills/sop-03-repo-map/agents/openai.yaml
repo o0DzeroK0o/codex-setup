@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 03 · Repository guidance"
+  short_description: "Find live project rules and a reliable baseline check"
+  default_prompt: "Use $sop-03-repo-map to identify applicable instructions, verify the example against current code and run the narrowest safe baseline."
+
+policy:
+  allow_implicit_invocation: true

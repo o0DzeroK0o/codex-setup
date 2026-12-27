@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT10 · TDD theo hành vi"
+  short_description: "Viết test thất bại rồi sửa tối thiểu và kiểm tra lại"
+  default_prompt: "Dùng $vc-10-tdd để thực hiện từng vòng TDD cho hành vi đã chốt, báo kết quả trước và sau bản sửa."

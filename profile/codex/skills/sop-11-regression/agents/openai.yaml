@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 11 · Regression testing"
+  short_description: "Reproduce a defect and verify the correction and controls"
+  default_prompt: "Use $sop-11-regression to reproduce the defect, make the smallest approved correction and verify the original case and controls."
+
+policy:
+  allow_implicit_invocation: true

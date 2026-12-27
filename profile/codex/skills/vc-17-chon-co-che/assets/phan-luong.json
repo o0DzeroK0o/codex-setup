@@ -1,0 +1,38 @@
+{
+  "labels": [
+    "bug",
+    "idea"
+  ],
+  "cases": [
+    {
+      "truth": "bug",
+      "label": "bug",
+      "score": 0.9
+    },
+    {
+      "truth": "bug",
+      "label": "idea",
+      "score": 0.96
+    },
+    {
+      "truth": "bug",
+      "label": "bug",
+      "score": 0.89
+    },
+    {
+      "truth": "idea",
+      "label": "idea",
+      "score": 0.98
+    },
+    {
+      "truth": "idea",
+      "label": "other",
+      "score": 0.99
+    },
+    {
+      "truth": "idea",
+      "label": "idea",
+      "score": null
+    }
+  ]
+}

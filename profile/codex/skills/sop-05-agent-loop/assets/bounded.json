@@ -1,0 +1,64 @@
+{
+  "initial": {
+    "phase": "first",
+    "ready": "no"
+  },
+  "actions": {
+    "ready_first": {
+      "when": {
+        "phase": "first"
+      },
+      "set": {
+        "phase": "done",
+        "ready": "yes"
+      }
+    },
+    "pending_first": {
+      "when": {
+        "phase": "first"
+      },
+      "set": {
+        "phase": "last"
+      }
+    },
+    "ready_last": {
+      "when": {
+        "phase": "last"
+      },
+      "set": {
+        "phase": "done",
+        "ready": "yes"
+      }
+    },
+    "pending_last": {
+      "when": {
+        "phase": "last"
+      },
+      "set": {
+        "phase": "exhausted"
+      }
+    }
+  },
+  "forbid": {
+    "false_success": {
+      "phase": "done",
+      "ready": "no"
+    }
+  },
+  "require": {
+    "done": {
+      "phase": "done"
+    },
+    "last": {
+      "phase": "last"
+    }
+  },
+  "terminal": [
+    {
+      "phase": "done"
+    },
+    {
+      "phase": "exhausted"
+    }
+  ]
+}

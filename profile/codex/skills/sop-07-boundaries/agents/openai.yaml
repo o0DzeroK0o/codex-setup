@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 07 · Permissions and limits"
+  short_description: "Test agent permissions, budgets and recovery boundaries"
+  default_prompt: "Use $sop-07-boundaries to design the minimum permission matrix and test its allow, deny and exhausted-budget cases with fixtures."
+
+policy:
+  allow_implicit_invocation: true

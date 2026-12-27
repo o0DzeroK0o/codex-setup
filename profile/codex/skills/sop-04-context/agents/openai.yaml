@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 04 · Context recovery"
+  short_description: "Resume from verified evidence after a session change"
+  default_prompt: "Use $sop-04-context to rebuild the handoff from current evidence and identify the next verified action."
+
+policy:
+  allow_implicit_invocation: true

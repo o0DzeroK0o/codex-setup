@@ -1,0 +1,19 @@
+# QT31 · Thiết kế thang chấm
+
+**Dự án và phạm vi**  …
+
+**Phiên bản hoặc thời điểm đối chiếu**  …
+
+## Tách tiêu chí bắt buộc và điểm đánh giá định tính
+
+| Tiêu chí | Bắt buộc | Mức điểm | Bằng chứng | Kết quả từng bên | Phân xử |
+| --- | --- | --- | --- | --- | --- |
+| … | … | … | … | … | … |
+
+## Căn cứ và quyết định
+
+- Bằng chứng có thể kiểm tra lại — …
+- Điều kiện còn thiếu hoặc chưa xác nhận — …
+- Kết luận và hành động tiếp theo — …
+
+**Kết luận tách riêng**  Số ca đạt trên tổng ca, tiêu chí bắt buộc trượt, kết quả nhiệm vụ và điều chưa được đánh giá — …

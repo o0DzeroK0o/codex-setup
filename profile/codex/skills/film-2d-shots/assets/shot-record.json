@@ -1,0 +1,18 @@
+{
+  "shot_id": "s01",
+  "purpose": null,
+  "start": null,
+  "duration": null,
+  "framing": null,
+  "angle": null,
+  "camera_move": null,
+  "camera_reason": null,
+  "screen_direction": null,
+  "assets": [],
+  "action_beats": [],
+  "entry_state": {},
+  "exit_state": {},
+  "cue_ids": [],
+  "caption_zone": null,
+  "review_evidence": []
+}

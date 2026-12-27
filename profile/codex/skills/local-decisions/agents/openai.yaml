@@ -1,0 +1,6 @@
+interface:
+  display_name: "Phân loại cục bộ"
+  short_description: "Gợi ý nhãn bằng Laya trên CPU, có bước rà soát"
+  default_prompt: "Dùng $local-decisions phân loại lô văn bản theo nhãn cho trước và tách các ca cần rà soát."
+policy:
+  allow_implicit_invocation: true

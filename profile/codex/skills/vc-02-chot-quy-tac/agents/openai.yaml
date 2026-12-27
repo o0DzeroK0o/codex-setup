@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT02 · Chốt quy tắc nghiệp vụ"
+  short_description: "Tìm dữ liệu phân biệt hai cách hiểu cùng yêu cầu"
+  default_prompt: "Dùng $vc-02-chot-quy-tac để làm rõ quy tắc còn mơ hồ trong yêu cầu này bằng các ví dụ cho kết quả khác nhau."

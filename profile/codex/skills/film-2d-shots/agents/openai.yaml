@@ -1,0 +1,4 @@
+interface:
+  display_name: "Diễn xuất và máy quay 2D"
+  short_description: "Dàn cảnh, chuyển động, góc máy và nhịp dựng 2D"
+  default_prompt: "Dùng $film-2d-shots để dựng cảnh 2D có diễn xuất rõ, camera có lý do và âm thanh đúng nhịp."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT22 · Hợp đồng công cụ"
+  short_description: "Chốt tham số, giới hạn và phản hồi của từng tool"
+  default_prompt: "Dùng $vc-22-hop-dong-tool để đặc tả tham số, phản hồi và ca kiểm tra cho công cụ agent tôi mô tả."

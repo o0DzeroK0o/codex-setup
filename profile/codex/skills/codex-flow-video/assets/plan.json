@@ -1,0 +1,35 @@
+{
+  "size": [1080, 1920],
+  "budget": null,
+  "extra_credits": null,
+  "continuity": "Một bàn gỗ sáng cạnh cửa sổ bên trái, giấy màu cam san hô, cùng chiếc áo xanh chàm, chỉ một bông hoa.",
+  "cast": {
+    "Lan": {
+      "reference": "Lan-ao-cham",
+      "details": "Lan mặc áo chàm xắn dưới khuỷu, cẳng tay trần, da nâu sáng, móng ngắn, không trang sức"
+    }
+  },
+  "shots": [
+    {
+      "id": "S01", "mode": "Ingredients", "refs": ["Lan-ao-cham", "ban-go"],
+      "seconds": 6, "variants": 1, "unit_credits": null,
+      "visible": {"Lan": "mặt, tay phải"},
+      "action": "Lan giơ một cánh giấy cam lên ngang vai, nhìn vào máy, giọng tò mò.",
+      "camera": "Trung cận, máy đứng yên.",
+      "speaker": "Lan", "speech": "Một cánh giấy này có thể thành cả bông hoa đấy!"
+    },
+    {
+      "id": "S02", "mode": "Frames", "refs": ["hoa-bay-canh", "hoa-tam-canh"],
+      "seconds": 6, "speed": 2, "variants": 1, "unit_credits": null,
+      "visible": {"Lan": "bàn tay phải và cổ tay"},
+      "action": "Tay phải Lan đặt đúng cánh thứ tám vào chỗ trống. Chỉ chỗ vừa chạm thay đổi. Tay rời khung.",
+      "camera": "Máy trên cao nhìn thẳng xuống, khóa trục và ánh sáng."
+    },
+    {
+      "id": "S03", "mode": "Text", "seconds": 6, "variants": 1, "unit_credits": null,
+      "visible": {},
+      "action": "Cận bề mặt giấy cam, bóng lá lướt qua một nếp gấp.",
+      "camera": "Macro đứng yên."
+    }
+  ]
+}

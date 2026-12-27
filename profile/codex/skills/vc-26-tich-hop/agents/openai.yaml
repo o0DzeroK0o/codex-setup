@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT26 · Tích hợp thay đổi"
+  short_description: "Chốt hợp đồng và kiểm tra bản ghép nhiều nhánh"
+  default_prompt: "Dùng $vc-26-tich-hop để đối chiếu hợp đồng và xác minh các nhánh thay đổi trên cùng bản tích hợp thử."

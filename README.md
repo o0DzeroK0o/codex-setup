@@ -1,0 +1,46 @@
+# Khôi phục Codex trên Windows
+
+Bản chụp ngày 27/12/2026 cho Windows x64. Sau khi cài lại máy, đăng nhập GitHub, [tải bản ZIP riêng tư](https://github.com/o0DzeroK0o/codex-setup/archive/refs/heads/main.zip), giải nén vào thư mục ngắn và nhấp đúp **`Setup.cmd`**. Chạy bằng tài khoản Windows sẽ dùng Codex, đóng Codex trong lúc cài.
+
+Cần Internet, Microsoft Store và [App Installer có WinGet](https://learn.microsoft.com/windows/package-manager/winget/). Hãy để cửa sổ mở đến khi có kết quả. WinGet được gọi với tùy chọn chấp nhận điều khoản gói và nguồn. Windows có thể yêu cầu xác nhận cài ứng dụng. Bộ cài tải cả trình duyệt, PyTorch và mô hình Laya khoảng 678 MB, nên hãy để trống vài GB.
+
+- **`SETUP OK`** cho biết các bước cài đã trả về thành công. Mở lại Codex, đăng nhập, kết nối các dịch vụ cần dùng và xem lại quyền của plugin và hook.
+- **`FILES OK`** xác nhận phần tệp đã khôi phục. Nếu cuối màn hình có `INCOMPLETE`, xem tên bước lỗi và chạy lại sau khi khắc phục. Mã 2 của bước cài trực tuyến báo còn thiếu thành phần.
+- **`Conflict`** cho biết tệp được quản lý đã khác bản chụp. Bộ cài dừng trước khi chép. Kiểm tra tệp được nêu trước khi chọn ghi đè.
+
+## Những gì được khôi phục
+
+| Thành phần | Cách thực hiện |
+|---|---|
+| 62 skill trong `~/.codex/skills` và `lauren-harness` trong `~/.agents/skills` | Chép từ 1.033 tệp đã chọn trong `profile/`, kiểm tra SHA-256 theo `snapshot.json`. Có cả 32 VC, 16 SOP, tài liệu, mẫu, mã nguồn và bài kiểm thử. |
+| Hướng dẫn và agent | Khôi phục `~/.codex/AGENTS.md`, `agents/evidence_reviewer.toml`, `agents/harness_critic.toml`, `project-workflow/` và mẫu hook với đường dẫn mới. Mẫu hook không tự bật. |
+| Cấu hình | Ghép các mục còn thiếu trong `~/.codex/config.toml`. Giữ lựa chọn hiện có, kể cả plugin đã tắt. Các mục `skills`, `desktop` và `windows` đã có được giữ nguyên cả nhóm. |
+| Phần mềm | Khi thiếu, cài Python 3.12, Git, Node.js LTS, Codex CLI 0.169.0, [Codex Desktop](https://apps.microsoft.com/detail/9plm9xgg6vks), FFmpeg, uv và thư viện của project-workflow. Dùng bản phần mềm đã có nếu tìm thấy. |
+| [Plugin](https://developers.openai.com/plugins/build/plugins) | Dùng CLI đăng ký nguồn Git tại commit đã lưu và cài ECC 2.2.3, REA 6.9.0. Codex tự quản lý plugin tích hợp và phiên bản ứng dụng. |
+| Trình duyệt và MCP | Khôi phục Puppeteer và Chrome DevTools MCP theo package-lock, tìm Chrome mới và tải [DeskDive 0.5.1](https://github.com/lymvista/DeskDive/releases/tag/v0.5.1) nếu thiếu. Kiểm tra mã băm của tệp DeskDive mới tải. Chỉ đăng ký MCP khi tìm thấy công cụ. |
+| Môi trường Python | Tạo môi trường riêng cho `web-api-check`, `local-decisions` và tải mô hình Laya theo phiên bản, mã băm lưu trong skill. |
+
+## Quyền truy cập và dữ liệu riêng
+
+Repo riêng tư này lưu các tùy chỉnh. Không đưa vào Git tệp đăng nhập, mật khẩu, token, khóa API, phiên trò chuyện, bộ nhớ, nhật ký, cơ sở dữ liệu, thư mục dự án, danh sách dự án tin cậy, quyết định duyệt hook, hồ sơ trình duyệt hay bản sao cache. Đừng thêm cả thư mục `.codex` vào Git.
+
+Địa chỉ máy chủ nội bộ của máy cũ không được sao chép. Nếu tài khoản mới không có model `gpt-6.3-astra` hoặc mức suy luận `ultra`, chọn model và mức phù hợp trong Codex. `node_repl`, thông báo và đường dẫn nội bộ của ứng dụng phụ thuộc bản Codex mới. Các kết nối theo tài khoản như Drive, Notion và dịch vụ bên ngoài cần đăng nhập lại. Thư viện dự án ngoài Codex như Lemo-Opuscar và nội dung tự tạo bên ngoài các thư mục trên cần được lưu riêng.
+
+## Tùy chọn trong PowerShell
+
+Chạy tại thư mục đã giải nén. Các tùy chọn bên dưới cần Python 3.12 có sẵn.
+
+| Lệnh | Tác dụng |
+|---|---|
+| `.\Setup.cmd` | Khôi phục đầy đủ, có tải phụ thuộc. |
+| `.\Setup.cmd --dry-run` | Xem số tệp cần thay đổi. Không ghi hay cài phần mềm. |
+| `.\Setup.cmd --files-only` | Chỉ khôi phục tệp và thiết lập nền, dùng được khi ngoại tuyến. |
+| `.\Setup.cmd --target "D:\Test Codex"` | Tạo bản thử trong thư mục riêng, luôn ngoại tuyến. |
+| `.\Setup.cmd --check` | Kiểm tra tệp trong hồ sơ đang dùng và các mục cấu hình còn thiếu. Có thể kết hợp với `--target`. Không kiểm tra kết nối tài khoản hay chạy từng skill. |
+| `.\Setup.cmd --replace` | Sao lưu rồi thay các tệp được quản lý đang khác. Vẫn giữ tùy chọn đã có trong config. Thêm `--files-only` nếu cần. |
+
+Khi một tệp cũ cần thay đổi, bộ cài giữ bản cũ trong `%USERPROFILE%\codex-backups\<thời điểm>\` theo cấu trúc gốc. Mỗi đợt ghi có thể tạo thư mục riêng, kể cả khi thêm MCP. Với `--target`, bản sao nằm trong thư mục đích. Để phục hồi, đóng Codex rồi chép đúng tệp từ mốc trước khi sửa về vị trí tương ứng. Giữ bản sao này riêng vì cấu hình cũ có thể chứa thông tin nhạy cảm. Khi gặp lỗi ghi, chương trình cố hoàn tác đợt ghi đang thực hiện. Các ứng dụng và gói đã cài được giữ nguyên.
+
+## Kiểm tra bộ cài
+
+Từ thư mục repo có Python 3.12 và Node.js, chạy `python -B -X utf8 -m unittest discover -s tests -v`. Các ca thử dùng thư mục tạm, có cả lỗi tải mạng giả lập. Xem tổng kết unittest ở cuối. Không có thao tác tự đồng bộ hay tự đẩy thay đổi lên GitHub. Bản ZIP chỉ chứa trạng thái tại thời điểm xuất.

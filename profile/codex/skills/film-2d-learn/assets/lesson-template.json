@@ -1,0 +1,15 @@
+{
+  "channel_id": null,
+  "id": "lesson-001",
+  "domain": "prop",
+  "finding": null,
+  "change": null,
+  "rule": null,
+  "applies_when": null,
+  "not_for": null,
+  "evidence": [
+    {"role": "before", "path": "evidence/lesson-001/before.png"},
+    {"role": "after", "path": "evidence/lesson-001/after.png"},
+    {"role": "review", "path": "evidence/lesson-001/review.json"}
+  ]
+}

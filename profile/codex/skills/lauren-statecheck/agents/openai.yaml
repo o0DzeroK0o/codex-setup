@@ -1,0 +1,4 @@
+interface:
+  display_name: "Kiểm tra trạng thái"
+  short_description: "Tìm đường ngắn nhất vi phạm quy tắc và phát lại"
+  default_prompt: "Dùng $lauren-statecheck để tìm chuỗi thao tác tạo bản trùng rồi đối chiếu với nhật ký chạy."

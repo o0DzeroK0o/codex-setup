@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOP 10 · Automation qualification"
+  short_description: "Validate triggers, duplicate delivery and no-op behavior"
+  default_prompt: "Use $sop-10-automation to test the automation against duplicate, unchanged and unavailable inputs without activating it."
+
+policy:
+  allow_implicit_invocation: true

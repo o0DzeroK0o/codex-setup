@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT19 · Hook theo sự kiện"
+  short_description: "Kiểm tra phạm vi, lỗi và vòng lặp của hook"
+  default_prompt: "Dùng $vc-19-hook để thiết kế và kiểm tra hook cho sự kiện đã nêu, gồm cả ca bỏ qua, lỗi và ngăn chạy lặp."

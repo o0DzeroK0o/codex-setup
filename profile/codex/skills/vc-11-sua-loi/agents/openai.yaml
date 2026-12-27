@@ -1,0 +1,4 @@
+interface:
+  display_name: "QT11 · Chẩn đoán và sửa lỗi"
+  short_description: "Tái hiện lỗi, thử giả thuyết và kiểm tra hồi quy"
+  default_prompt: "Dùng $vc-11-sua-loi để tái hiện triệu chứng tôi mô tả, xác định nguyên nhân bằng bằng chứng và kiểm tra hồi quy sau sửa."
