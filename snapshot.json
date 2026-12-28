@@ -2,7 +2,7 @@
   "preferences": {
     "model": "gpt-6.3-astra",
     "model_provider": "openai",
-    "model_reasoning_effort": "ultra",
+    "model_reasoning_effort": "medium",
     "service_tier": "priority",
     "skills": {
       "max_context_tokens": 10000
