@@ -2,7 +2,7 @@
   "preferences": {
     "model": "gpt-6.3-astra",
     "model_provider": "9router",
-    "model_reasoning_effort": "medium",
+    "model_reasoning_effort": "low",
     "service_tier": "priority",
     "skills": {
       "max_context_tokens": 10000
