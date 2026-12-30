@@ -32,6 +32,8 @@ Lấy từ yêu cầu và dự án. Chỉ hỏi nếu thiếu dữ kiện làm �
 3. Theo cấu trúc công cụ đích, tạo gói ở vị trí được giao. Chỉ cài vào phạm vi được người dùng yêu cầu. Thử mở lại từ phiên mới khi có thể.
 4. Thử cả hai yêu cầu. Ghi tệp đã nạp và bước thực sự chạy. Thử thêm trường hợp thiếu tài nguyên.
 
+Khi rút Skill từ một lần được hướng dẫn, tách chỗ đã phải nhắc khỏi dữ kiện chỉ đúng cho lần đó. [Thử lại với dữ liệu mới](references/huong-dan.md) trong ngữ cảnh sạch, không nhắc lại câu sửa. Nếu vẫn phải nhắc, giữ bản nháp. Bằng chứng gọi thủ công và quyền tự động chạy là hai quyết định riêng.
+
 Với mẫu hoặc Skill vừa tạo hay sửa trong ~/.codex, áp dụng bước kiểm của `lauren-verify` ngay sau khi ghi. Từ ~/.codex chạy `python -B skills/lauren-verify/scripts/check_guides.py skills/<tên>/SKILL.md` với đường dẫn thực tế. Giữ nguyên ca lỗi để thử lại sau sửa, kiểm thêm ca đúng và báo riêng bằng chứng tự nạp nếu có.
 
 Giữ SKILL.md ngắn nhưng đủ điều kiện dùng, ranh giới và ngoại lệ. Xem Skill như "keo dán" (glue): chỉ giữ quy trình và điểm phán đoán trong `SKILL.md`, giấu lệnh chi tiết và kiểm tra cơ học vào script CLI trong `scripts/`, đồng thời tỉa bỏ công thức lệnh lỗi thời khi mô hình mới không còn cần. Chỉ cân nhắc script hoặc CLI cho việc cơ học lặp khi lợi ích vượt chi phí bảo trì và trong phạm vi; nêu đầu vào, đầu ra, tác dụng phụ và cách kiểm. Xác minh tài nguyên và thử trên mẫu an toàn; không khẳng định lệnh tồn tại khi chưa kiểm.

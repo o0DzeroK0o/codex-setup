@@ -15,6 +15,14 @@ For independent review provide the target, criteria, allowed evidence and releva
 - Preserve applicable project instructions. Obtain required authority for delegation, external messages, persistent automation or changes outside the assignment. The presence of a skill supplies no extra permissions.
 - If a required fixture, tool or source is missing, state what could be verified and what remains blocked. If only the record helper is missing, continue with a written report.
 
+## Rework and shared limits
+
+Keep a single coordinator accountable for the final reply. Have each finding identify the task, owner, revision, case, observed discrepancy and evidence location. A missing observation calls for the smallest authorized check. A reproduced failure goes back to the owner through the coordinator. Keep completed work intact and identify any evidence invalidated by the fix. On the new revision repeat the failed case and the unchanged control, then test affected consumers. If the same person contributed to the work, label the review accordingly.
+
+Before further work, account for failed attempts and handoffs against the approved shared limit. If a required allowance cannot be verified, leave the affected action pending. If a check fails again without new evidence, report the open case and the assumption that needs testing. Do not infer a team size, a schedule or a permission from a role name.
+
+[Lauren Tan discussing coordination at 25:33–26:40](https://www.youtube.com/watch?v=xZ5TEaleUdg&t=1533s) describes her own setup in an interview with Peter Yang. The English captions are automatic. The return format and budget checks above are local adaptations. [Morty's six-role template](https://x.com/0xMortyx/status/2135845085602558177) is explicitly his own.
+
 ## Optional local record
 
 The helper requires Python 3.9 or later and the standard library. Resolve the script from this skill folder. Run it from the authorized working directory with an absolute path to the script and a fresh output path.

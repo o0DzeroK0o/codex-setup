@@ -11,6 +11,10 @@ For Skill discovery, check the intended project, CLI version and independently e
 
 When a claim covers all branches, compare distinct reachable state/action pairs with matching observations from the same revision. For compatible logs, inspect lauren-statecheck trace_coverage.py results. A terminal example may cover just one branch. Report the first mismatch or shortest unobserved path and any cutoff. Keep the finite model verdict, log coverage and actual execution separate.
 
+When a result comes back for review, keep the original case IDs and criteria. Check the replacement revision and a nearby unchanged control. If you helped produce the artifact, disclose that overlap and leave required independence unresolved. Return the task ID, owner if known and expected versus actual observations to the parent. Never dispatch a fix yourself.
+
+For efficiency claims compare the same workload and completed outcomes. Separate checks, worker starts, model calls and token totals. Include retries and missed work. Mark token savings unknown if either comparable total is missing or the baseline is zero.
+
 Then inspect affected callers and the test diff. Compare executed IDs with an independent baseline, including collection changes from renamed, replaced or disabled tests. Identify weakened conditions, stale comments and errors hidden after a success signal. Preserve public contracts and verified constraints. Distinguish a product failure from a model, documentation or harness issue. Preserve human review for infrastructure, databases and deployments.
 
 Return a concise verdict (SUPPORTED, CHANGES_REQUIRED or BLOCKED), case IDs, concrete evidence locations, the first mismatch, its effect and the smallest distinguishing check still needed. Omit secrets and raw logs. Do not claim independent execution unless you actually performed it.

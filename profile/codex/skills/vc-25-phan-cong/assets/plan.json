@@ -1,0 +1,39 @@
+{
+  "coordinator": "lead",
+  "remaining_calls": 6,
+  "tasks": [
+    {
+      "id": "trace",
+      "owner": "researcher",
+      "needs": [],
+      "writes": [],
+      "output": "Dấu vết bấm nhảy và thời điểm tiếp đất, mẫu T1",
+      "max_calls": 1
+    },
+    {
+      "id": "patch",
+      "owner": "builder",
+      "needs": [
+        "trace"
+      ],
+      "writes": [
+        "src/jump.py"
+      ],
+      "output": "Bản sửa R1 kèm ca T1 và đối chứng T2",
+      "max_calls": 3
+    },
+    {
+      "id": "audit",
+      "owner": "reviewer",
+      "needs": [
+        "patch"
+      ],
+      "review_of": [
+        "patch"
+      ],
+      "writes": [],
+      "output": "Kết quả T1, T2 trên R1 và bằng chứng cho đầu mối",
+      "max_calls": 2
+    }
+  ]
+}

@@ -45,3 +45,7 @@ Khi chuyển trace_coverage.py riêng, thiếu statecheck.py khiến lệnh --he
 ## Ca thử bổ sung
 
 Dùng $vc-18-dong-goi-skill để kiểm chứng đoạn video về bàn giao phiên và cập nhật Skill phù hợp. Nếu chỉ có tiêu đề, để chờ nội dung. Nếu nhận lại cùng đoạn đã xử lý, đối chiếu ý cũ trước khi sửa. Nếu chỉ được yêu cầu dịch phụ đề, chỉ trả bản dịch.
+
+## Ca mới · Từ lời nhắc đến quy tắc tái dùng
+
+Lần đầu trình tra cứu hiểu nhầm số âm thành số thứ tự. Lời sửa cần giữ là chỉ ghép các từ có dấu nối bên trong. Dùng lại `-25` phải bị từ chối, thử thêm `-17` chưa dùng để sửa cũng phải bị từ chối, còn `input-buffering` phải tìm đúng. Câu yêu cầu dịch chứa từ đó chỉ cần dịch. Tách bằng chứng CLI khỏi việc mô hình có nhận ra ý định hay không.

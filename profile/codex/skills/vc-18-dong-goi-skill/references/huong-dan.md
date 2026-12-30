@@ -85,6 +85,14 @@ Mã 0 cần đủ sáu quan sát và bốn điều kiện bắt buộc. Gọi k�
 
 Khi nhận kiến thức mới, đọc [quy trình thẩm định](cap-nhat-kien-thuc.md). Kiểm tra theo từng ý, chọn nơi lưu chính, thử lại và ghi giới hạn. Khi chỉ nhận yêu cầu tóm tắt, giữ nguyên các tệp.
 
+## Từ lần chỉnh tay đến lượt thử không cần nhắc
+
+Lưu lại một sai lệch quan sát được, câu sửa đã được xác nhận, điều kiện áp dụng và kết quả phải giữ. Tách tên riêng, đường dẫn tạm, nội dung nhạy cảm và quyền chỉ cấp cho lượt đó. Ưu tiên sửa ở kiểu dữ liệu, mã hay phép kiểm nếu có thể diễn tả chính xác.
+
+Thử theo cùng tiêu chí với ca ban đầu, ca mới tương tự chưa dùng để soạn và một ca phải bỏ qua. Chỉ cung cấp thông tin mà một phiên mới thực sự có. Kiểm đầu ra, tác động và lần nào còn cần người nhắc. Ghi rõ đã thử bằng tay, bằng script hay với mô hình. Khi lỗi lặp, đề xuất sửa nhỏ có ca hồi quy. Tách bước duyệt và cài khỏi bước đề xuất. Không tự đọc lịch sử toàn tài khoản, mở quyền hoặc bật lịch.
+
+[Trao đổi với Peter Yang ở 39:55–41:39](https://www.youtube.com/watch?v=xZ5TEaleUdg&t=2395s) mô tả quan sát, sửa, viết Skill và chỉ cân nhắc lịch khi đã có thể gọi ngắn gọn. [Đoạn 20:27–21:23](https://www.youtube.com/watch?v=xZ5TEaleUdg&t=1227s) nêu việc đề xuất cải tiến từ lỗi lặp. Phụ đề tự động tiếng Anh. Bộ ba ca đối chiếu là cách kiểm cục bộ.
+
 ## Nguồn phương pháp
 
 [V04 · Hỏi Dân IT · 4:27:19](https://www.youtube.com/watch?v=WiSSUVjvG8o&t=16039s) · [V04 · Hỏi Dân IT · 4:28:29](https://www.youtube.com/watch?v=WiSSUVjvG8o&t=16109s) · [V04 · Hỏi Dân IT · 4:28:54](https://www.youtube.com/watch?v=WiSSUVjvG8o&t=16134s) · [V02 · Quang Coder · 33:31](https://www.youtube.com/watch?v=K-uyMNSoFhk&t=2011s)

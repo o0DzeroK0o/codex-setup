@@ -22,6 +22,10 @@ Lấy từ yêu cầu và dự án. Chỉ hỏi nếu thiếu dữ kiện làm �
 3. Giữ một agent cho chuỗi phụ thuộc chặt. Khi tách được đầu ra, đề xuất phân vai. Chỉ thực sự ủy quyền khi có chỉ định và công cụ phù hợp.
 4. Quy định định dạng trả về, hạn mức chung và cách ghép. Đánh giá lại nếu mất nhiều thời gian chờ hoặc sửa xung đột.
 
+Khi có nhiều vai, giữ một đầu mối nhận kết quả, kiểm bằng chứng và trả lời người dùng. Trả ca sai cho đúng người phụ trách qua đầu mối, giữ mã ca và kiểm lại trên bản mới trong hạn mức. Dừng khi thiếu quyền hoặc chưa đủ bằng chứng để nghiệm thu.
+
+Với kế hoạch nhiều phụ thuộc, có thể dùng [mẫu](assets/plan.json) và [bộ kiểm ngoại tuyến](scripts/check_plan.py) theo [hướng dẫn](references/huong-dan.md). Kết quả chỉ xét khai báo. Kế hoạch hợp lệ không khởi chạy agent hay chứng nhận tính độc lập.
+
 ## Bàn giao và nghiệm thu
 
 Sơ đồ phụ thuộc, bảng phân công, quyền mỗi vai trò, người tích hợp và căn cứ chọn cách làm.

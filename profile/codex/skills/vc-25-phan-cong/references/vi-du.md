@@ -19,3 +19,9 @@ Một bên đọc luồng ghi, một bên tìm nơi tính huy hiệu. Mỗi bên
 ## Ca phân biệt
 
 Nếu cả hai bên cùng phải sửa hàm tổng hợp, giao hàm đó cho một bên. Bên kia có thể thiết kế phép thử độc lập.
+
+## Ca mới · Trả việc có giới hạn
+
+Kế hoạch [nhảy bị hụt](../assets/plan.json) gồm trace → patch → audit. Đầu mối lead kiểm ca T1 và đối chứng T2. Nếu R1 kích hoạt hai lần, người chấm trả cho lead mã T1, kỳ vọng một lần, thực tế hai lần, vị trí dấu vết và yêu cầu giữ T2. Lead ghi builder là người cần sửa. Khi có quyền và còn đủ ngân sách, thêm fix2 sau audit rồi retest sau fix2, giữ tiêu chí T1 và T2. Không nối audit ngược lại patch.
+
+Ví dụ dự toán gốc 1 + 3 + 2 = 6 lượt. Thêm hai việc mới có trần 3 và 2 nâng tổng kế hoạch từ đầu lên 11. Nếu lập kế hoạch tiếp từ trạng thái hiện tại, chỉ tính phần còn lại theo số đo mới. Không tự nâng trần. Khi thiếu số đo, trả việc đang mở và nêu điều cần xác minh.

@@ -14,6 +14,12 @@
 
 Only a self-review is available. Label it as such. If independence is a required criterion, keep that criterion BLOCKED. Never launch an additional worker solely because this skill was loaded.
 
+## Returning a failed case
+
+The coordinator gives the reviewer case C7, a duplicate delivery, and control C8, two distinct deliveries. In build R1 the reviewer finds two receipts for C7 instead of one. Return C7, R1, both counts, the receipt location and C8 to the coordinator. The original owner handles the correction within the approved scope. On R2 verify one receipt for C7 and two for C8. A single receipt for both cases would hide a dropped delivery.
+
+An R1 screenshot cannot establish R2 behavior. If the shared allowance is exhausted, record the open checks without starting a new attempt. A handoff record can be complete while acceptance remains blocked.
+
 ## Skip this workflow
 
 “Implement a single local rename with no delegation.” is outside this workflow. Treat it as an independent task and do not infer a request to run the SOP.

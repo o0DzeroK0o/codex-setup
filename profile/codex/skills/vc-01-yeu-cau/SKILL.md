@@ -22,6 +22,8 @@ Lấy từ yêu cầu và dự án. Chỉ hỏi nếu thiếu dữ kiện làm �
 3. Tách yêu cầu đã được xác nhận khỏi giải pháp giao diện đang được gợi ý.
 4. Viết một ca thành công và một ca từ chối dưới dạng trạng thái đầu → hành động → kết quả.
 
+Với mô tả mơ hồ, diễn giải ngắn bằng lời của mình mục tiêu, điều giữ nguyên và cách bác bỏ. Nếu còn hai cách hiểu, nêu dấu hiệu phân biệt rồi đối chiếu dữ liệu trước khi hỏi. Khi cần từ chuyên môn cho kiểm chứng hoặc game, tra riêng mục trong [bảng 43 cụm](references/tu-khoa.md) bằng [công cụ tra cứu](scripts/terms.py). Một từ gợi ý chưa xác định cơ chế, thông số hoặc quyền hành động.
+
 ## Bàn giao và nghiệm thu
 
 Phiếu yêu cầu gồm người dùng, lý do, hành vi, phần giữ nguyên, hai ca thử và điều chưa chốt.

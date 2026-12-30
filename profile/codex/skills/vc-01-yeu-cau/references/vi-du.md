@@ -19,3 +19,9 @@ Nhập mã còn hạn thì thấy tổng mới trước khi đặt đơn. Nhập
 ## Ca phân biệt
 
 Một ô nhập xuất hiện nhưng tổng chỉ đổi sau khi đặt đơn vẫn trượt tiêu chí thời điểm.
+
+## Ca mới · Nhảy bị hụt
+
+Nếu luật mẫu chấp nhận phím bấm trước lúc chạm đất tối đa hai nhịp, tính cả biên, thì bấm ở nhịp 98 và tiếp đất ở 100 phải nhảy đúng một lần ở 100. Bấm ở 97 phải hết hạn. Bấm ở 100 vẫn hoạt động như cũ. Đối chiếu dấu thời gian nhận phím, số lần nhảy và tốc độ trước, sau. Hai nhịp chỉ là dữ liệu thử.
+
+Nếu dấu vết ghi nhảy đúng ở 100 nhưng ảnh chỉ đổi muộn, điều tra đường hiển thị trước khi tăng cửa sổ đệm. Nếu người dùng chỉ nhờ dịch “swarm it”, dịch câu đó và dừng.

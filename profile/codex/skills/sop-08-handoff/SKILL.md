@@ -25,6 +25,8 @@ Use authorized evidence first. Ask only if missing input affects safe action. Ke
 
 For a local handoff, identify which assertion the recipient can repeat and the exact build and environment it needs. Label the result self-reviewed if the same operator verifies it.
 
+For work spanning several roles, keep one point of contact. Return a failed case through that contact to its owner with the tested revision, expected and observed results, evidence and a control to preserve. Recheck the same cases on the replacement revision. Keep missing evidence separate from a reproduced defect. Stop before another attempt if authority or the shared allowance is missing.
+
 ## Verify the deliverable
 
 Bounded brief, worker findings, parent verification and disposition of each unresolved issue.
