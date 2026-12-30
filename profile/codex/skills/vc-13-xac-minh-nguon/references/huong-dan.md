@@ -21,3 +21,9 @@ Với nội dung gửi để cập nhật Skill, đối chiếu theo từng phá
 [V01 · Timi · 30:58](https://www.youtube.com/watch?v=GrCKwtz49Js&t=1858s) · [V01 · Timi · 31:13](https://www.youtube.com/watch?v=GrCKwtz49Js&t=1873s) · [V01 · Timi · 31:39](https://www.youtube.com/watch?v=GrCKwtz49Js&t=1899s) · [V09 · leerob · 16:47](https://www.youtube.com/watch?v=kF2WQgk1LtY&t=1007s)
 
 Các mốc dẫn tới phần trao đổi liên quan trong video gốc. Hướng dẫn là bản tổng hợp. Kiểm tra cú pháp, quyền và tính năng theo môi trường thực tế trước khi dùng.
+
+## So sánh tốc độ khi có nhiều mốc đối chiếu
+
+Ghi từng cặp thời gian cho cùng đầu vào, chất lượng đặt trước và chế độ xử lý. Chia thời gian của phương án đối chiếu cho thời gian của phương án đang xét. Ghi rõ bước nào nằm ngoài đồng hồ đo. Khi đổi định dạng trung gian, tách riêng từng tỷ số. Chỉ gọi đó là khoảng dao động nếu các lượt đo dùng cùng điều kiện.
+
+Reel 200Lab 1798024131665199 (01:00–01:05) và [bảng đo của tác giả](https://github.com/TongDucThanhNam/seek2mp4/blob/d6fc16f9b66760882a9ba94c9644a9f17b4adb3e/docs/benchmarks.md), dòng 68ee119. Số đo của bộ kết xuất gồm khởi động Electron, chưa tính thời gian gọi qua npx. Cùng QP chưa chứng minh chất lượng hình ảnh bằng nhau.

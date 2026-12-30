@@ -30,3 +30,9 @@ Keep a small ledger with the project when permitted. Include the source locator,
 ## Worked intake
 
 An engineering log shows that a basket test caught a per-line rounding error but accepted truncation. The order of aggregation and the tie rule are separate decisions. Check the actual checkout demonstration on a five-cent item with a ten percent discount. A half-up discount yields four cents due. A truncating implementation yields five. Keep the original multi-line control. If the existing fixture already covers both decisions, return ALREADY COVERED. A claim that this example proves a general productivity gain is unsupported. An inaccessible video about the same topic remains PENDING.
+
+## Compare matched measurements before adopting an agent tool
+
+Keep one record per baseline and processing mode. Record the timed steps and recompute each ratio before rounding. A change of baseline creates a separate comparison. For a claim about end-to-end agent latency, require timings that include tool launch and handoff.
+
+In 200Lab reel 1798024131665199 at 01:00–01:05, check the [original table](https://github.com/TongDucThanhNam/seek2mp4/blob/d6fc16f9b66760882a9ba94c9644a9f17b4adb3e/docs/benchmarks.md) for renderer 68ee119. For the same six-second scene on RTX 5060 without blur, 4.52 / 0.90 gives 5.02× against JPEG q90 and 14.06 / 0.90 gives 15.62× against PNG. Reject 16× against JPEG. The renderer timer includes Electron startup and excludes the npx launch. A missing PNG measurement with blur stays unknown.
