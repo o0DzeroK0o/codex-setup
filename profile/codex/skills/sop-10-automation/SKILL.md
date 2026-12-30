@@ -25,6 +25,8 @@ Use authorized evidence first. Ask only if missing input affects safe action. Ke
 
 Inject one interruption during serialization and another after publication but before acknowledgement. Reopen the final artifact, verify its identity and content, then check replay counts. Treat partial or conflicting data as a recovery case.
 
+When replacing polling, test the filter before the worker starts. Reconcile pending work and new deliveries by revision, including a time-based obligation on a quiet day. Count starts separately from effects and measured token usage.
+
 ## Verify the deliverable
 
 Trigger specification, dry-run effect ledger, replay results and enablement recommendation.

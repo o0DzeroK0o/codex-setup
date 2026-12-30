@@ -36,3 +36,11 @@ These references support the method. The procedure and examples are adaptations.
 - [#22 · Claude · 16:09](https://www.youtube.com/watch?v=eSP7PLTXNy8&t=969s)
 - [#23 · GitHub · 04:58](https://www.youtube.com/watch?v=XisVQoz5grw&t=298s)
 - [#23 · GitHub · 05:03](https://www.youtube.com/watch?v=XisVQoz5grw&t=303s)
+
+## Moving a poll to an event trigger
+
+- List the required outputs and their deadlines independently of the event stream. Retain time-based work that remains due on a quiet day. When events may be missing, define how to reconcile with the source before the deadline.
+- At the transition, check outstanding items before the cutoff and new activity across it. Filter on reliable fields before dispatch. Replay an overlapping delivery, an unrelated item and a new revision of the same object. Route incomplete input to reconciliation. A read failure must stay visible.
+- Inspect the invocation log as well as the destination. A worker that discards irrelevant events after startup can leave perfect outputs while wasting calls. Compare matched work, time windows and deadlines. Measure tokens including classification and retries. If a total is missing or the baseline is zero, the percentage reduction is unknown.
+
+[Lauren Tan on filtering](https://x.com/poteto/status/2116580481236115933) and the [Grok Bot trigger reference](https://docs.grok.com/grok-bot/routine-triggers) motivate this exercise. The latter covers new activity only. A [test run can perform real actions](https://docs.grok.com/grok-bot/skills-routines-and-automations#test-before-enabling), so use a disposable destination and authorized inputs. [Grok Bot’s HR example](https://x.com/bot/status/2127825511091179534) reports 285 daily checks, 12 runs on new mail and a 94% token reduction. These figures do not establish savings for other tasks.

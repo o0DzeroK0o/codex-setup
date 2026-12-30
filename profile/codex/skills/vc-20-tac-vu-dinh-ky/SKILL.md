@@ -22,6 +22,8 @@ Lấy từ yêu cầu và dự án. Chỉ hỏi nếu thiếu dữ kiện làm �
 3. Đọc phần thay đổi, so với hướng dẫn và chỉ soạn bản nháp khi có khác biệt. Tách bước dựng và chạy ví dụ để kiểm tra.
 4. Ghi trạng thái theo khóa, kết quả kiểm tra và người nhận. Thử sự kiện lặp, thay đổi không liên quan và lần dựng lỗi.
 
+Khi tác vụ chỉ chờ dữ liệu mới, thử lọc bằng trường xác định trước khi gọi agent. Đối chiếu cả việc tồn và việc mới theo khóa. Giữ lịch nếu đến hạn vẫn phải có kết quả dù không có sự kiện. Đếm riêng lượt gọi, kết quả và token thực đo.
+
 Định nghĩa rõ người duyệt và giới hạn tác động trước khi thử. Việc tạo bản nháp không tự cho phép bật lịch, gửi ra ngoài hay hợp nhất.
 
 ## Bàn giao và nghiệm thu
